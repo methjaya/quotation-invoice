@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Studio Sahansa | Quotation and Invoice Builder</title>
   <!-- Free Google Font: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,6 +32,11 @@
       padding: 0;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-app);
@@ -42,22 +47,25 @@
 
     /* Top App Bar */
     .topbar {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 16px 32px;
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 200;
     }
 
     .brand-title {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand-title h1 {
@@ -74,11 +82,13 @@
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--accent-sage-border);
+      white-space: nowrap;
     }
 
     .topbar-actions {
       display: flex;
-      gap: 12px;
+      gap: 8px;
+      align-items: center;
     }
 
     button {
@@ -89,12 +99,13 @@
       font-size: 14px;
       font-weight: 600;
       transition: all 0.18s ease;
+      touch-action: manipulation;
     }
 
     .btn-secondary {
       background: #f2f2f7;
       color: var(--text-primary);
-      padding: 10px 16px;
+      padding: 10px 14px;
     }
 
     .btn-secondary:hover {
@@ -104,7 +115,8 @@
     .btn-primary {
       background: var(--accent-dark);
       color: #ffffff;
-      padding: 10px 20px;
+      padding: 10px 18px;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
@@ -112,33 +124,61 @@
       transform: translateY(-1px);
     }
 
+    /* Mobile View Switcher Bar (Hidden on Desktop) */
+    .mobile-view-bar {
+      display: none;
+      background: #ffffff;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 61px;
+      z-index: 190;
+    }
+
+    .mobile-view-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f2f2f7;
+      padding: 4px;
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .mobile-view-tabs button {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .mobile-view-tabs button.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
     /* Main Workspace Grid */
     .workspace {
       max-width: 1440px;
-      margin: 28px auto;
-      padding: 0 28px 60px;
+      margin: 24px auto;
+      padding: 0 24px 60px;
       display: grid;
       grid-template-columns: 440px 1fr;
-      gap: 32px;
+      gap: 28px;
       align-items: start;
-    }
-
-    @media (max-width: 1080px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
     }
 
     /* Editor Sidebar */
     .editor-panel {
       background: var(--bg-panel);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow-card);
       border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     .segmented-control {
@@ -150,7 +190,7 @@
     }
 
     .segmented-control button {
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 9px;
       background: transparent;
       color: var(--text-secondary);
@@ -194,6 +234,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
     }
 
     .field label {
@@ -208,11 +249,11 @@
     select,
     textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-primary);
       background: #fafafa;
       transition: border-color 0.15s ease, background 0.15s ease;
@@ -228,7 +269,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 80px;
     }
 
     /* Line Item Editor Rows */
@@ -244,7 +285,7 @@
 
     .item-card-top {
       display: grid;
-      grid-template-columns: 1fr 110px 28px;
+      grid-template-columns: 1fr 115px 32px;
       gap: 8px;
       align-items: center;
     }
@@ -252,8 +293,12 @@
     .btn-remove {
       background: transparent;
       color: #ff3b30;
-      font-size: 16px;
-      padding: 4px;
+      font-size: 18px;
+      height: 36px;
+      width: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 6px;
     }
 
@@ -264,25 +309,32 @@
     .btn-add-line {
       background: #f2f2f7;
       color: var(--text-primary);
-      padding: 8px 12px;
-      font-size: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
       text-align: center;
     }
 
     .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
+      gap: 10px;
+      font-size: 14px;
       font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-dark);
     }
 
     .file-upload-box {
       border: 1.5px dashed #c7c7cc;
       border-radius: 10px;
-      padding: 12px;
+      padding: 14px;
       text-align: center;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-secondary);
       cursor: pointer;
       background: #fafafa;
@@ -302,8 +354,8 @@
 
     .thumb-item {
       position: relative;
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
@@ -317,22 +369,30 @@
 
     .thumb-item button {
       position: absolute;
-      top: 2px;
-      right: 2px;
-      background: rgba(0, 0, 0, 0.7);
+      top: 3px;
+      right: 3px;
+      background: rgba(0, 0, 0, 0.75);
       color: #fff;
-      width: 18px;
-      height: 18px;
-      font-size: 11px;
+      width: 22px;
+      height: 22px;
+      font-size: 13px;
       border-radius: 50%;
       padding: 0;
-      line-height: 18px;
+      line-height: 22px;
     }
 
     /* Live Document Preview Container */
     .preview-wrapper {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .preview-scaler {
+      transform-origin: top center;
+      width: 210mm;
     }
 
     /* A4 Sheet Styling (Apple TV Minimalist Inspired) */
@@ -586,11 +646,89 @@
       color: #6e6e73;
     }
 
+    /* Responsive Tablet and Mobile Layout */
+    @media (max-width: 1120px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .brand-title h1 {
+        font-size: 16px;
+      }
+
+      .badge-free {
+        display: none;
+      }
+
+      .btn-desktop-only {
+        display: none;
+      }
+
+      .btn-secondary,
+      .btn-primary {
+        padding: 9px 13px;
+        font-size: 13px;
+      }
+
+      .mobile-view-bar {
+        display: block;
+        top: 57px;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+        margin: 14px auto;
+        padding: 0 12px 48px;
+        gap: 16px;
+      }
+
+      /* Toggle between Edit and Preview panels on Mobile */
+      body.mobile-tab-edit .preview-wrapper {
+        display: none;
+      }
+
+      body.mobile-tab-preview .editor-panel {
+        display: none;
+      }
+
+      .editor-panel {
+        padding: 16px;
+        border-radius: 14px;
+        gap: 18px;
+      }
+
+      /* Prevent iOS Safari zoom on input focus */
+      input[type="text"],
+      input[type="number"],
+      input[type="date"],
+      select,
+      textarea {
+        font-size: 16px;
+        padding: 11px 12px;
+      }
+
+      .item-card-top {
+        grid-template-columns: 1fr 36px;
+      }
+
+      .item-card-top input[type="number"] {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
     @media print {
       body {
         background: #ffffff;
       }
       .topbar,
+      .mobile-view-bar,
       .editor-panel {
         display: none !important;
       }
@@ -598,6 +736,14 @@
         display: block;
         margin: 0;
         padding: 0;
+      }
+      .preview-wrapper {
+        display: block !important;
+        height: auto !important;
+      }
+      .preview-scaler {
+        transform: none !important;
+        width: 100% !important;
       }
       #document-sheet {
         box-shadow: none;
@@ -607,7 +753,7 @@
     }
   </style>
 </head>
-<body>
+<body class="mobile-tab-edit">
 
   <!-- Top Navigation Bar -->
   <header class="topbar">
@@ -616,11 +762,19 @@
       <span class="badge-free">Quotation and Invoice Builder</span>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="btn-secondary" onclick="resetForm()">Reset Defaults</button>
-      <button type="button" class="btn-secondary" onclick="window.print()">Print</button>
+      <button type="button" class="btn-secondary" onclick="resetForm()">Reset</button>
+      <button type="button" class="btn-secondary btn-desktop-only" onclick="window.print()">Print</button>
       <button type="button" class="btn-primary" onclick="downloadPDF()">Download PDF</button>
     </div>
   </header>
+
+  <!-- Mobile Tab Bar -->
+  <div class="mobile-view-bar">
+    <div class="mobile-view-tabs">
+      <button type="button" id="tab-edit" class="active" onclick="switchMobileTab('edit')">Edit Details</button>
+      <button type="button" id="tab-preview" onclick="switchMobileTab('preview')">Live Preview</button>
+    </div>
+  </div>
 
   <!-- Main Workspace -->
   <main class="workspace">
@@ -719,7 +873,7 @@
         <div class="field">
           <label>Attach Script Images</label>
           <label class="file-upload-box" for="scriptImageInput">
-            Click to upload script images (JPG or PNG)
+            Tap to upload script images (JPG or PNG)
           </label>
           <input type="file" id="scriptImageInput" accept="image/*" multiple style="display:none;" onchange="handleImageUpload(event)" />
           <div class="thumb-list" id="thumbList"></div>
@@ -729,13 +883,15 @@
       <!-- Deliverables and Terms -->
       <div class="section-group">
         <div class="section-label">Deliverables and Terms</div>
-        <div class="field">
-          <label>Revision Fee per Extra Revision</label>
-          <input type="number" id="revisionFee" value="3000" min="0" step="500" oninput="renderDocument()" />
-        </div>
-        <div class="field">
-          <label>Quotation Validity (Days)</label>
-          <input type="number" id="validityDays" value="7" min="1" oninput="renderDocument()" />
+        <div class="field-row">
+          <div class="field">
+            <label>Revision Fee per Extra Revision</label>
+            <input type="number" id="revisionFee" value="3000" min="0" step="500" oninput="renderDocument()" />
+          </div>
+          <div class="field">
+            <label>Quotation Validity (Days)</label>
+            <input type="number" id="validityDays" value="7" min="1" oninput="renderDocument()" />
+          </div>
         </div>
       </div>
 
@@ -764,87 +920,89 @@
     </aside>
 
     <!-- Right Live A4 Preview -->
-    <section class="preview-wrapper">
-      <div id="document-sheet">
-        <div>
-          <!-- Header -->
-          <div class="doc-header">
-            <div>
-              <div class="studio-name">Studio Sahansa</div>
-              <div class="studio-tagline">Professional Voiceover Production</div>
+    <section class="preview-wrapper" id="previewWrapper">
+      <div class="preview-scaler" id="previewScaler">
+        <div id="document-sheet">
+          <div>
+            <!-- Header -->
+            <div class="doc-header">
+              <div>
+                <div class="studio-name">Studio Sahansa</div>
+                <div class="studio-tagline">Professional Voiceover Production</div>
+              </div>
+              <div class="doc-type-block">
+                <div class="doc-type-label" id="preview-doc-type">Quotation</div>
+              </div>
             </div>
-            <div class="doc-type-block">
-              <div class="doc-type-label" id="preview-doc-type">Quotation</div>
+
+            <!-- Meta Info -->
+            <div class="doc-meta-grid">
+              <div>
+                <div class="meta-box-title">Prepared For</div>
+                <div class="meta-client-name" id="preview-client-name">Talk with Thiva</div>
+                <div class="meta-project" id="preview-project-title"></div>
+              </div>
+              <div class="meta-details-right">
+                <div><span id="preview-number-label">Quotation Number:</span><strong id="preview-doc-number">2026120101</strong></div>
+                <div><span>Date:</span><strong id="preview-doc-date">December 1, 2026</strong></div>
+                <div id="preview-status-line" style="display:none;"><span>Status:</span><strong id="preview-status-text"></strong></div>
+              </div>
             </div>
-          </div>
 
-          <!-- Meta Info -->
-          <div class="doc-meta-grid">
-            <div>
-              <div class="meta-box-title">Prepared For</div>
-              <div class="meta-client-name" id="preview-client-name">Talk with Thiva</div>
-              <div class="meta-project" id="preview-project-title"></div>
-            </div>
-            <div class="meta-details-right">
-              <div><span id="preview-number-label">Quotation Number:</span><strong id="preview-doc-number">2026120101</strong></div>
-              <div><span>Date:</span><strong id="preview-doc-date">December 1, 2026</strong></div>
-              <div id="preview-status-line" style="display:none;"><span>Status:</span><strong id="preview-status-text"></strong></div>
-            </div>
-          </div>
-
-          <!-- Pricing Table -->
-          <table class="pricing-table">
-            <thead>
-              <tr>
-                <th>Description</th>
-                <th id="preview-currency-header">Amount (LKR)</th>
-              </tr>
-            </thead>
-            <tbody id="preview-table-body"></tbody>
-          </table>
-
-          <!-- Script Section (Shown only when text or images exist) -->
-          <div class="doc-section" id="preview-script-section" style="display:none;">
-            <div class="doc-section-heading">Attached Script</div>
-            <div class="script-box" id="preview-script-text" style="display:none;"></div>
-            <div class="script-images-grid" id="preview-script-images"></div>
-          </div>
-
-          <!-- Deliverables and Terms -->
-          <div class="doc-section">
-            <div class="doc-section-heading">Deliverables and Terms</div>
-            <ul class="terms-list" id="preview-terms-list"></ul>
-          </div>
-
-          <!-- Bank Details -->
-          <div class="doc-section">
-            <div class="doc-section-heading">Bank Details</div>
-            <table class="bank-table">
+            <!-- Pricing Table -->
+            <table class="pricing-table">
               <thead>
                 <tr>
-                  <th>Account Name</th>
-                  <th>Account Number</th>
-                  <th>Bank and Branch</th>
+                  <th>Description</th>
+                  <th id="preview-currency-header">Amount (LKR)</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td id="preview-bank-name">Sahansa Jayawardhana</td>
-                  <td id="preview-bank-acc">93701261</td>
-                  <td id="preview-bank-branch">BOC, Gampaha</td>
-                </tr>
-              </tbody>
+              <tbody id="preview-table-body"></tbody>
             </table>
-            <div class="whatsapp-note" id="preview-whatsapp-note">
-              Please send the deposit slip via WhatsApp to +94701581056 once payment is completed.
+
+            <!-- Script Section (Shown only when text or images exist) -->
+            <div class="doc-section" id="preview-script-section" style="display:none;">
+              <div class="doc-section-heading">Attached Script</div>
+              <div class="script-box" id="preview-script-text" style="display:none;"></div>
+              <div class="script-images-grid" id="preview-script-images"></div>
+            </div>
+
+            <!-- Deliverables and Terms -->
+            <div class="doc-section">
+              <div class="doc-section-heading">Deliverables and Terms</div>
+              <ul class="terms-list" id="preview-terms-list"></ul>
+            </div>
+
+            <!-- Bank Details -->
+            <div class="doc-section">
+              <div class="doc-section-heading">Bank Details</div>
+              <table class="bank-table">
+                <thead>
+                  <tr>
+                    <th>Account Name</th>
+                    <th>Account Number</th>
+                    <th>Bank and Branch</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td id="preview-bank-name">Sahansa Jayawardhana</td>
+                    <td id="preview-bank-acc">93701261</td>
+                    <td id="preview-bank-branch">BOC, Gampaha</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="whatsapp-note" id="preview-whatsapp-note">
+                Please send the deposit slip via WhatsApp to +94701581056 once payment is completed.
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Footer -->
-        <div class="doc-footer">
-          <span>Thank you for your business with Studio Sahansa.</span>
-          <span>Studio Sahansa Voiceover Services</span>
+          <!-- Footer -->
+          <div class="doc-footer">
+            <span>Thank you for your business with Studio Sahansa.</span>
+            <span>Studio Sahansa Voiceover Services</span>
+          </div>
         </div>
       </div>
     </section>
@@ -858,7 +1016,6 @@
     ];
     let uploadedImages = [];
 
-    // Initialize today's date and default document number (YYYYMMDD01)
     function initDefaults() {
       const today = new Date();
       const yyyy = today.getFullYear();
@@ -871,6 +1028,42 @@
 
       renderLineItemsEditor();
       renderDocument();
+      scalePreviewToFit();
+    }
+
+    function switchMobileTab(tab) {
+      document.body.classList.remove('mobile-tab-edit', 'mobile-tab-preview');
+      document.body.classList.add(tab === 'preview' ? 'mobile-tab-preview' : 'mobile-tab-edit');
+
+      document.getElementById('tab-edit').classList.toggle('active', tab === 'edit');
+      document.getElementById('tab-preview').classList.toggle('active', tab === 'preview');
+
+      if (tab === 'preview') {
+        scalePreviewToFit();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scalePreviewToFit() {
+      const wrapper = document.getElementById('previewWrapper');
+      const scaler = document.getElementById('previewScaler');
+      const sheet = document.getElementById('document-sheet');
+      if (!wrapper || !scaler || !sheet) return;
+
+      scaler.style.transform = 'none';
+      wrapper.style.height = 'auto';
+
+      const availableWidth = wrapper.clientWidth;
+      const sheetWidth = sheet.offsetWidth;
+
+      if (availableWidth > 0 && sheetWidth > availableWidth) {
+        const scale = availableWidth / sheetWidth;
+        scaler.style.transform = `scale(${scale})`;
+        wrapper.style.height = `${sheet.offsetHeight * scale + 16}px`;
+      } else {
+        scaler.style.transform = 'none';
+        wrapper.style.height = 'auto';
+      }
     }
 
     function setDocType(type) {
@@ -898,9 +1091,9 @@
           <div class="item-card-top">
             <input type="text" value="${escapeHtml(item.description)}" placeholder="Service description"
               oninput="updateLineItem(${index}, 'description', this.value)" />
-            <input type="number" value="${item.amount}" min="0" step="100"
-              oninput="updateLineItem(${index}, 'amount', parseFloat(this.value) || 0)" />
             <button type="button" class="btn-remove" title="Remove" onclick="removeLineItem(${index})">&times;</button>
+            <input type="number" value="${item.amount}" min="0" step="100" placeholder="Amount"
+              oninput="updateLineItem(${index}, 'amount', parseFloat(this.value) || 0)" />
           </div>
         `;
         container.appendChild(card);
@@ -997,7 +1190,6 @@
       const revisionFee = parseFloat(document.getElementById('revisionFee').value) || 0;
       const validityDays = parseInt(document.getElementById('validityDays').value, 10) || 7;
 
-      // Update Header & Client Info
       document.getElementById('preview-doc-type').textContent = docType;
       document.getElementById('preview-number-label').textContent =
         docType === 'Quotation' ? 'Quotation Number:' : 'Invoice Number:';
@@ -1007,7 +1199,6 @@
       document.getElementById('preview-project-title').textContent = projectTitle;
       document.getElementById('preview-currency-header').textContent = `Amount (${currency})`;
 
-      // Invoice Status Line
       const statusLine = document.getElementById('preview-status-line');
       const statusText = document.getElementById('preview-status-text');
       if (docType === 'Invoice') {
@@ -1023,13 +1214,11 @@
         statusLine.style.display = 'none';
       }
 
-      // Compute Totals
       const subtotal = lineItems.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
       const totalDue = Math.max(0, subtotal - discountAmount);
       const advanceAmount = totalDue * (advancePercent / 100);
       const balanceAmount = totalDue - advanceAmount;
 
-      // Build Pricing Rows
       const tbody = document.getElementById('preview-table-body');
       tbody.innerHTML = '';
 
@@ -1063,7 +1252,6 @@
       `;
       tbody.appendChild(trTotal);
 
-      // Show Advance / Balance Breakdown if split payment applies
       if (advancePercent > 0 && advancePercent < 100) {
         const trSplit = document.createElement('tr');
         trSplit.className = 'advance-summary-row';
@@ -1075,7 +1263,6 @@
         tbody.appendChild(trSplit);
       }
 
-      // Script Section
       const scriptText = document.getElementById('scriptText').value.trim();
       const scriptSection = document.getElementById('preview-script-section');
       const scriptTextEl = document.getElementById('preview-script-text');
@@ -1100,7 +1287,6 @@
         scriptSection.style.display = 'none';
       }
 
-      // Deliverables and Terms (No dashes, American English)
       const termsList = document.getElementById('preview-terms-list');
       const terms = [
         'Final audio file delivered in WAV format.',
@@ -1125,7 +1311,6 @@
 
       termsList.innerHTML = terms.map(t => `<li>${t}</li>`).join('');
 
-      // Bank & WhatsApp Details
       document.getElementById('preview-bank-name').textContent = document.getElementById('bankAccountName').value;
       document.getElementById('preview-bank-acc').textContent = document.getElementById('bankAccountNumber').value;
       document.getElementById('preview-bank-branch').textContent = document.getElementById('bankBranch').value;
@@ -1133,9 +1318,20 @@
       const waNum = document.getElementById('whatsappNumber').value.trim();
       document.getElementById('preview-whatsapp-note').textContent =
         `Please send the deposit slip via WhatsApp to ${waNum} once payment is completed.`;
+
+      scalePreviewToFit();
     }
 
     function downloadPDF() {
+      const wasEditTab = document.body.classList.contains('mobile-tab-edit');
+      if (wasEditTab && window.innerWidth <= 1120) {
+        switchMobileTab('preview');
+      }
+
+      const scaler = document.getElementById('previewScaler');
+      const prevTransform = scaler.style.transform;
+      scaler.style.transform = 'none';
+
       const element = document.getElementById('document-sheet');
       const docNum = document.getElementById('docNumber').value.trim() || 'Document';
       const client = (document.getElementById('clientName').value.trim() || 'Client').replace(/[^a-zA-Z0-9]/g, '_');
@@ -1149,7 +1345,13 @@
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
-      html2pdf().set(options).from(element).save();
+      html2pdf().set(options).from(element).save().then(() => {
+        scaler.style.transform = prevTransform;
+        scalePreviewToFit();
+        if (wasEditTab && window.innerWidth <= 1120) {
+          switchMobileTab('edit');
+        }
+      });
     }
 
     function resetForm() {
@@ -1168,6 +1370,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', initDefaults);
+    window.addEventListener('resize', scalePreviewToFit);
   </script>
 </body>
 </html>

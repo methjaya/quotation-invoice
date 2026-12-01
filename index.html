@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Studio Sahansa | Workspace & Client Bank</title>
+  <title>Studio Sahansa | Workspace</title>
+  <!-- White Background SS Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff' stroke='%23e5e5ea' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='28' letter-spacing='-1' fill='%231d1d1f'%3ESS%3C/text%3E%3C/svg%3E" />
   <!-- Free Google Font: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1499,14 +1501,77 @@
 
     let supabaseClient = null;
     let currentUser = null;
-// ... existing code ... -->
+    let editingDocId = null;
+    let docType = 'Quotation';
+    let lineItems = [{ description: 'Professional Voiceover Recording and Mastering', amount: 12000 }];
+    let uploadedImages = [];
+    let historyCache = [];
+    let vaultsCache = [];
+
+    // =========================================================================
+    // 2. INITIALIZATION & ROUTING (Client Portal vs Admin Workspace)
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const portalSlug = params.get('portal');
+
+        // Always show the appropriate view immediately so the screen is never blank
+        if (portalSlug) {
+          document.getElementById('public-portal-root').style.display = 'block';
+          document.getElementById('admin-auth-root').style.display = 'none';
+          document.getElementById('admin-workspace-root').style.display = 'none';
+          initSupabase();
+          return;
+        }
+
+        const configured = initSupabase();
+        if (!configured || !supabaseClient) {
+          showAdminAuth();
+          return;
+        }
+
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session && session.user) {
+          currentUser = session.user;
+          showAdminWorkspace();
+        } else {
+          showAdminAuth();
+        }
+      } catch (err) {
+        console.error('Initialization error:', err);
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('portal')) {
+          document.getElementById('public-portal-root').style.display = 'block';
+        } else {
+          showAdminAuth();
+        }
+        showToast('Connection warning: ' + (err.message || 'Check network'), 'error');
+      }
+    });
+
+    function getSupabaseCredentials() {
+      const savedUrl = localStorage.getItem('sahansa_supabase_url');
+      const savedKey = localStorage.getItem('sahansa_supabase_key');
+      const url = (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_URL !== 'YOUR_SUPABASE_PROJECT_URL')
+        ? DEFAULT_SUPABASE_URL : (savedUrl || '');
+      const key = (DEFAULT_SUPABASE_ANON_KEY && DEFAULT_SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY')
+        ? DEFAULT_SUPABASE_ANON_KEY : (savedKey || '');
+      return { url: url.trim(), key: key.trim() };
+    }
+
     function initSupabase() {
       const { url, key } = getSupabaseCredentials();
       const urlInput = document.getElementById('cfgSupabaseUrl');
       const keyInput = document.getElementById('cfgSupabaseKey');
       const details = document.getElementById('supabaseConfigDetails');
-      if (urlInput && url !== 'YOUR_SUPABASE_PROJECT_URL') urlInput.value = url;
-      if (keyInput && key !== 'YOUR_SUPABASE_ANON_KEY') keyInput.value = key;
+      if (urlInput && url && url !== 'YOUR_SUPABASE_PROJECT_URL') urlInput.value = url;
+      if (keyInput && key && key !== 'YOUR_SUPABASE_ANON_KEY') keyInput.value = key;
+
+      if (!window.supabase || !window.supabase.createClient) {
+        showToast('Supabase library failed to load. Please refresh the page.', 'error');
+        return false;
+      }
 
       if (url && key && url.startsWith('http') && key !== 'YOUR_SUPABASE_ANON_KEY') {
         supabaseClient = window.supabase.createClient(url, key);
@@ -1520,4 +1585,1140 @@
         return false;
       }
     }
-// ... existing code ... -->
+
+    function saveSupabaseConfig() {
+      const url = document.getElementById('cfgSupabaseUrl').value.trim();
+      const key = document.getElementById('cfgSupabaseKey').value.trim();
+      if (!url.startsWith('https://') || !key) {
+        showToast('Please enter a valid Supabase Project URL and Anon Key.', 'error');
+        return;
+      }
+      localStorage.setItem('sahansa_supabase_url', url);
+      localStorage.setItem('sahansa_supabase_key', key);
+      initSupabase();
+      showToast('Supabase connected! You can now sign in.', 'success');
+    }
+
+    function showAdminAuth() {
+      document.getElementById('public-portal-root').style.display = 'none';
+      document.getElementById('admin-auth-root').style.display = 'flex';
+      document.getElementById('admin-workspace-root').style.display = 'none';
+    }
+
+    function showAdminWorkspace() {
+      document.getElementById('public-portal-root').style.display = 'none';
+      document.getElementById('admin-auth-root').style.display = 'none';
+      document.getElementById('admin-workspace-root').style.display = 'block';
+      initBuilderDefaults();
+      generateRandomPasscode();
+      loadDocumentsHistory();
+      loadClientVaults();
+    }
+
+    // =========================================================================
+    // 3. PUBLIC CLIENT PORTAL LOGIC (?portal=slug)
+    // =========================================================================
+    async function unlockClientPortal(event) {
+      event.preventDefault();
+      if (!supabaseClient) {
+        initSupabase();
+      }
+      if (!supabaseClient) {
+        showToast('Unable to connect to server. Please refresh and try again.', 'error');
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = (params.get('portal') || '').trim();
+      const passcode = document.getElementById('portalPasscodeInput').value.trim();
+      const btn = document.getElementById('portalUnlockBtn');
+
+      if (!slug || !passcode) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+
+      try {
+        const { data, error } = await supabaseClient.rpc('get_client_portal', {
+          p_slug: slug,
+          p_passcode: passcode
+        });
+
+        btn.disabled = false;
+        btn.textContent = 'Unlock Files';
+
+        if (error) {
+          showToast('Error: ' + error.message, 'error');
+          return;
+        }
+
+        if (!data) {
+          showToast('Invalid passcode or folder not found. Please check and try again.', 'error');
+          return;
+        }
+
+        document.getElementById('portal-gate-card').style.display = 'none';
+        document.getElementById('portal-content-card').style.display = 'block';
+        document.getElementById('portalClientTitle').textContent = data.client_name || 'Client Delivery';
+        document.getElementById('portalProjectSubtitle').textContent = data.project_name || '';
+
+        const notesBox = document.getElementById('portalNotesBox');
+        if (data.notes) {
+          notesBox.style.display = 'block';
+          notesBox.textContent = data.notes;
+        } else {
+          notesBox.style.display = 'none';
+        }
+
+        const container = document.getElementById('portalAssetsContainer');
+        container.innerHTML = '';
+
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        if (assets.length === 0) {
+          container.innerHTML = '<p style="color:var(--text-secondary); font-size:14px;">No files have been uploaded to this vault yet.</p>';
+          return;
+        }
+
+        assets.forEach(asset => {
+          const item = document.createElement('div');
+          item.className = 'asset-item';
+          const isAudio = asset.asset_type === 'audio';
+          item.innerHTML = `
+            <div class="asset-item-header">
+              <strong style="font-size:14.5px;">${escapeHtml(asset.title)}</strong>
+              <a href="${escapeHtml(asset.url)}" target="_blank" rel="noopener noreferrer" download
+                 style="background:#1d1d1f; color:#fff; padding:7px 13px; border-radius:8px; font-size:12.5px; font-weight:600; text-decoration:none;">
+                ${isAudio ? 'Download Audio' : 'Open Link'}
+              </a>
+            </div>
+            ${isAudio ? `<audio controls preload="metadata" src="${escapeHtml(asset.url)}"></audio>` : `<div style="font-size:12.5px; color:var(--text-secondary); word-break:break-all;">${escapeHtml(asset.url)}</div>`}
+          `;
+          container.appendChild(item);
+        });
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Files';
+        showToast('Unexpected error: ' + (err.message || 'Please try again'), 'error');
+      }
+    }
+
+    // =========================================================================
+    // 4. ADMIN LOGIN & LOGOUT
+    // =========================================================================
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      if (!supabaseClient && !initSupabase()) {
+        showToast('Please connect your Supabase Project URL and Anon Key first.', 'error');
+        return;
+      }
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.textContent = 'Sign In to Workspace';
+
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      currentUser = data.user;
+      showToast('Welcome back to Studio Sahansa!', 'success');
+      showAdminWorkspace();
+    }
+
+    async function handleAdminLogout() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      currentUser = null;
+      showAdminAuth();
+      showToast('Signed out.');
+    }
+
+    function switchWorkspaceView(viewName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-pills button').forEach(el => el.classList.remove('active'));
+
+      document.getElementById(`view-${viewName}`).classList.add('active');
+      document.getElementById(`nav-${viewName}`).classList.add('active');
+
+      document.getElementById('builderTopActions').style.display = viewName === 'builder' ? 'flex' : 'none';
+      document.getElementById('generalTopActions').style.display = viewName === 'builder' ? 'none' : 'flex';
+
+      if (viewName === 'builder') scalePreviewToFit();
+      if (viewName === 'history') loadDocumentsHistory();
+      if (viewName === 'clientbank') loadClientVaults();
+    }
+
+    // =========================================================================
+    // 5. QUOTATION & INVOICE BUILDER + CLOUD CRUD
+    // =========================================================================
+    function initBuilderDefaults() {
+      editingDocId = null;
+      docType = 'Quotation';
+      lineItems = [{ description: 'Professional Voiceover Recording and Mastering', amount: 12000 }];
+      uploadedImages = [];
+
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+
+      document.getElementById('docDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('docNumber').value = `${yyyy}${mm}${dd}01`;
+      document.getElementById('clientName').value = '';
+      document.getElementById('projectTitle').value = '';
+      document.getElementById('currency').value = 'LKR';
+      document.getElementById('enableDiscount').checked = true;
+      document.getElementById('discountLabel').value = 'Referral Discount (Janidu)';
+      document.getElementById('discountAmount').value = 3000;
+      document.getElementById('advancePercent').value = 50;
+      document.getElementById('invoiceStage').value = 'full';
+      document.getElementById('scriptText').value = '';
+      document.getElementById('revisionFee').value = 3000;
+      document.getElementById('validityDays').value = 7;
+
+      document.getElementById('editingBadge').textContent = 'Creating New Document';
+      document.getElementById('convertToInvoiceBtn').style.display = 'none';
+
+      setDocType('Quotation');
+      renderLineItemsEditor();
+      renderThumbnails();
+      renderDocument();
+      scalePreviewToFit();
+    }
+
+    function startNewDocument() {
+      initBuilderDefaults();
+      switchWorkspaceView('builder');
+      showToast('Started a fresh document.');
+    }
+
+    function convertCurrentToInvoice() {
+      editingDocId = null;
+      setDocType('Invoice');
+      const currentNum = document.getElementById('docNumber').value.trim();
+      if (currentNum && !currentNum.startsWith('INV-')) {
+        document.getElementById('docNumber').value = 'INV-' + currentNum;
+      }
+      document.getElementById('editingBadge').textContent = 'New Invoice (Converted from Quotation)';
+      document.getElementById('convertToInvoiceBtn').style.display = 'none';
+      renderDocument();
+      showToast('Converted to Invoice! Click "Save to Cloud" to store it.', 'success');
+    }
+
+    function collectFormState() {
+      return {
+        docType,
+        docNumber: document.getElementById('docNumber').value.trim(),
+        docDate: document.getElementById('docDate').value,
+        clientName: document.getElementById('clientName').value.trim(),
+        currency: document.getElementById('currency').value,
+        projectTitle: document.getElementById('projectTitle').value.trim(),
+        lineItems: JSON.parse(JSON.stringify(lineItems)),
+        enableDiscount: document.getElementById('enableDiscount').checked,
+        discountLabel: document.getElementById('discountLabel').value.trim(),
+        discountAmount: parseFloat(document.getElementById('discountAmount').value) || 0,
+        advancePercent: parseFloat(document.getElementById('advancePercent').value) || 0,
+        invoiceStage: document.getElementById('invoiceStage').value,
+        scriptText: document.getElementById('scriptText').value,
+        uploadedImages: [...uploadedImages],
+        revisionFee: parseFloat(document.getElementById('revisionFee').value) || 0,
+        validityDays: parseInt(document.getElementById('validityDays').value, 10) || 7,
+        bankAccountName: document.getElementById('bankAccountName').value,
+        bankAccountNumber: document.getElementById('bankAccountNumber').value,
+        bankBranch: document.getElementById('bankBranch').value,
+        whatsappNumber: document.getElementById('whatsappNumber').value
+      };
+    }
+
+    function applyFormState(record) {
+      const d = record.form_data || {};
+      editingDocId = record.id;
+      docType = d.docType || record.doc_type || 'Quotation';
+      lineItems = Array.isArray(d.lineItems) && d.lineItems.length ? d.lineItems : [{ description: '', amount: 0 }];
+      uploadedImages = Array.isArray(d.uploadedImages) ? d.uploadedImages : [];
+
+      document.getElementById('docNumber').value = d.docNumber || record.doc_number || '';
+      document.getElementById('docDate').value = d.docDate || record.doc_date || '';
+      document.getElementById('clientName').value = d.clientName || record.client_name || '';
+      document.getElementById('currency').value = d.currency || record.currency || 'LKR';
+      document.getElementById('projectTitle').value = d.projectTitle || record.project_title || '';
+      document.getElementById('enableDiscount').checked = Boolean(d.enableDiscount);
+      document.getElementById('discountLabel').value = d.discountLabel || '';
+      document.getElementById('discountAmount').value = d.discountAmount || 0;
+      document.getElementById('advancePercent').value = d.advancePercent ?? 50;
+      document.getElementById('invoiceStage').value = d.invoiceStage || 'full';
+      document.getElementById('scriptText').value = d.scriptText || '';
+      document.getElementById('revisionFee').value = d.revisionFee ?? 3000;
+      document.getElementById('validityDays').value = d.validityDays ?? 7;
+
+      if (d.bankAccountName) document.getElementById('bankAccountName').value = d.bankAccountName;
+      if (d.bankAccountNumber) document.getElementById('bankAccountNumber').value = d.bankAccountNumber;
+      if (d.bankBranch) document.getElementById('bankBranch').value = d.bankBranch;
+      if (d.whatsappNumber) document.getElementById('whatsappNumber').value = d.whatsappNumber;
+
+      document.getElementById('editingBadge').textContent = `Editing ${docType} #${record.doc_number}`;
+      document.getElementById('convertToInvoiceBtn').style.display = docType === 'Quotation' ? 'inline-block' : 'none';
+
+      setDocType(docType);
+      renderLineItemsEditor();
+      renderThumbnails();
+      renderDocument();
+      switchWorkspaceView('builder');
+    }
+
+    async function saveDocumentToCloud() {
+      if (!supabaseClient || !currentUser) return;
+      const state = collectFormState();
+      if (!state.clientName || !state.docNumber) {
+        showToast('Please enter a Client Name and Document Number before saving.', 'error');
+        return;
+      }
+
+      const subtotal = state.lineItems.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+      const discount = state.enableDiscount ? state.discountAmount : 0;
+      const totalDue = Math.max(0, subtotal - discount);
+
+      const payload = {
+        user_id: currentUser.id,
+        doc_type: state.docType,
+        doc_number: state.docNumber,
+        doc_date: state.docDate,
+        client_name: state.clientName,
+        project_title: state.projectTitle,
+        currency: state.currency,
+        total_amount: totalDue,
+        invoice_stage: state.invoiceStage,
+        form_data: state
+      };
+
+      const btn = document.getElementById('saveDocBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      let error;
+      if (editingDocId) {
+        const res = await supabaseClient
+          .from('studio_documents')
+          .update(payload)
+          .eq('id', editingDocId);
+        error = res.error;
+      } else {
+        const res = await supabaseClient
+          .from('studio_documents')
+          .insert([payload])
+          .select()
+          .single();
+        error = res.error;
+        if (res.data) {
+          editingDocId = res.data.id;
+          document.getElementById('editingBadge').textContent = `Saved ${state.docType} #${state.docNumber}`;
+          document.getElementById('convertToInvoiceBtn').style.display = state.docType === 'Quotation' ? 'inline-block' : 'none';
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Save to Cloud';
+
+      if (error) {
+        showToast('Save failed: ' + error.message, 'error');
+        return;
+      }
+
+      showToast(`${state.docType} saved to Supabase!`, 'success');
+      loadDocumentsHistory();
+    }
+
+    async function loadDocumentsHistory() {
+      if (!supabaseClient || !currentUser) return;
+      const { data, error } = await supabaseClient
+        .from('studio_documents')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        showToast('Could not load history: ' + error.message, 'error');
+        return;
+      }
+      historyCache = data || [];
+      renderHistoryCards();
+    }
+
+    function renderHistoryCards() {
+      const grid = document.getElementById('historyGrid');
+      const search = (document.getElementById('historySearch')?.value || '').toLowerCase();
+      const typeFilter = document.getElementById('historyTypeFilter')?.value || 'ALL';
+
+      const filtered = historyCache.filter(item => {
+        const matchesType = typeFilter === 'ALL' || item.doc_type === typeFilter;
+        const matchesSearch =
+          (item.client_name || '').toLowerCase().includes(search) ||
+          (item.doc_number || '').toLowerCase().includes(search) ||
+          (item.project_title || '').toLowerCase().includes(search);
+        return matchesType && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No saved quotations or invoices found. Create one in the Builder tab and click "Save to Cloud".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isInv = item.doc_type === 'Invoice';
+        const badgeClass = isInv ? 'badge-invoice' : 'badge-quotation';
+        return `
+          <div class="record-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span class="badge-type ${badgeClass}">${escapeHtml(item.doc_type)}</span>
+                <span style="font-size:12px; color:var(--text-secondary);">#${escapeHtml(item.doc_number)}</span>
+              </div>
+              <h3 style="font-size:17px; font-weight:700;">${escapeHtml(item.client_name)}</h3>
+              <p style="font-size:13px; color:var(--text-secondary); min-height:20px;">${escapeHtml(item.project_title || 'Voiceover Production')}</p>
+              <div style="margin-top:12px; font-size:18px; font-weight:700;">
+                ${escapeHtml(item.currency || 'LKR')} ${formatMoney(item.total_amount)}
+              </div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                Date: ${escapeHtml(item.doc_date || '')} ${isInv ? `• Stage: ${escapeHtml(item.invoice_stage || 'full')}` : ''}
+              </div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-primary" onclick="editDocumentById('${item.id}')">Edit / View</button>
+              <button type="button" class="btn-secondary" onclick="duplicateDocumentById('${item.id}')">Duplicate</button>
+              <button type="button" class="btn-danger" onclick="confirmDeleteDocument('${item.id}', '${escapeHtml(item.doc_number)}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function editDocumentById(id) {
+      const record = historyCache.find(r => r.id === id);
+      if (record) applyFormState(record);
+    }
+
+    function duplicateDocumentById(id) {
+      const record = historyCache.find(r => r.id === id);
+      if (!record) return;
+      applyFormState(record);
+      editingDocId = null;
+      document.getElementById('docNumber').value = record.doc_number + '-COPY';
+      document.getElementById('editingBadge').textContent = 'Duplicated Copy (Unsaved)';
+      renderDocument();
+      showToast('Document duplicated! Edit details and click "Save to Cloud".');
+    }
+
+    function confirmDeleteDocument(id, docNum) {
+      openConfirmModal(
+        'Delete Document',
+        `Are you sure you want to permanently delete #${docNum}?`,
+        async () => {
+          const { error } = await supabaseClient.from('studio_documents').delete().eq('id', id);
+          if (error) {
+            showToast('Delete failed: ' + error.message, 'error');
+            return;
+          }
+          if (editingDocId === id) editingDocId = null;
+          showToast('Document deleted.', 'success');
+          loadDocumentsHistory();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 6. CLIENT BANK (VAULTS, RECORDING UPLOADS & WETRANSFER LINKS)
+    // =========================================================================
+    function generateRandomPasscode() {
+      const code = 'SAH-' + Math.floor(1000 + Math.random() * 9000);
+      const input = document.getElementById('vaultPasscode');
+      if (input) input.value = code;
+    }
+
+    function slugifyClient(name) {
+      const base = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'client';
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `${base}-${rand}`;
+    }
+
+    async function saveClientVault(event) {
+      event.preventDefault();
+      if (!supabaseClient || !currentUser) return;
+
+      const editId = document.getElementById('vaultEditId').value;
+      const clientName = document.getElementById('vaultClientName').value.trim();
+      const projectName = document.getElementById('vaultProjectName').value.trim();
+      const passcode = document.getElementById('vaultPasscode').value.trim();
+      const notes = document.getElementById('vaultNotes').value.trim();
+
+      const btn = document.getElementById('saveVaultBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      let error;
+      if (editId) {
+        const res = await supabaseClient
+          .from('client_vaults')
+          .update({ client_name: clientName, project_name: projectName, passcode, notes })
+          .eq('id', editId);
+        error = res.error;
+      } else {
+        const slug = slugifyClient(clientName);
+        const res = await supabaseClient
+          .from('client_vaults')
+          .insert([{
+            user_id: currentUser.id,
+            client_name: clientName,
+            project_name: projectName,
+            slug,
+            passcode,
+            notes
+          }]);
+        error = res.error;
+      }
+
+      btn.disabled = false;
+      btn.textContent = editId ? 'Update Client Vault' : 'Create Client Vault';
+
+      if (error) {
+        showToast('Error saving vault: ' + error.message, 'error');
+        return;
+      }
+
+      showToast(editId ? 'Client vault updated!' : 'Client vault created!', 'success');
+      resetVaultForm();
+      loadClientVaults();
+    }
+
+    function editClientVault(vaultId) {
+      const vault = vaultsCache.find(v => v.id === vaultId);
+      if (!vault) return;
+      document.getElementById('vaultEditId').value = vault.id;
+      document.getElementById('vaultClientName').value = vault.client_name;
+      document.getElementById('vaultProjectName').value = vault.project_name || '';
+      document.getElementById('vaultPasscode').value = vault.passcode;
+      document.getElementById('vaultNotes').value = vault.notes || '';
+      document.getElementById('vaultFormTitle').textContent = 'Edit Client Vault';
+      document.getElementById('saveVaultBtn').textContent = 'Update Client Vault';
+      document.getElementById('cancelVaultEditBtn').style.display = 'inline-block';
+    }
+
+    function resetVaultForm() {
+      document.getElementById('vaultEditId').value = '';
+      document.getElementById('vaultClientName').value = '';
+      document.getElementById('vaultProjectName').value = '';
+      document.getElementById('vaultNotes').value = '';
+      document.getElementById('vaultFormTitle').textContent = 'Create Client Vault';
+      document.getElementById('saveVaultBtn').textContent = 'Create Client Vault';
+      document.getElementById('cancelVaultEditBtn').style.display = 'none';
+      generateRandomPasscode();
+    }
+
+    async function loadClientVaults() {
+      if (!supabaseClient || !currentUser) return;
+      const { data, error } = await supabaseClient
+        .from('client_vaults')
+        .select('*, client_assets(*)')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        showToast('Could not load client vaults: ' + error.message, 'error');
+        return;
+      }
+      vaultsCache = data || [];
+      renderClientVaults();
+    }
+
+    function getPortalShareUrl(slug) {
+      const baseUrl = window.location.origin + window.location.pathname;
+      return `${baseUrl}?portal=${encodeURIComponent(slug)}`;
+    }
+
+    function copyClientShareMessage(vaultId) {
+      const vault = vaultsCache.find(v => v.id === vaultId);
+      if (!vault) return;
+      const link = getPortalShareUrl(vault.slug);
+      const message = `Hi ${vault.client_name}, your voiceover files from Studio Sahansa are ready!\n\nLink: ${link}\nPasscode: ${vault.passcode}`;
+
+      const temp = document.createElement('textarea');
+      temp.value = message;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Client link & passcode copied to clipboard!', 'success');
+    }
+
+    function renderClientVaults() {
+      const container = document.getElementById('clientVaultsList');
+      if (vaultsCache.length === 0) {
+        container.innerHTML = `<div class="panel-card" style="text-align:center; color:var(--text-secondary);">No client vaults yet. Create one on the left to upload recordings or WeTransfer links.</div>`;
+        return;
+      }
+
+      container.innerHTML = vaultsCache.map(vault => {
+        const shareUrl = getPortalShareUrl(vault.slug);
+        const assets = vault.client_assets || [];
+
+        const assetsHtml = assets.length === 0
+          ? `<p style="font-size:13px; color:var(--text-secondary); margin-top:8px;">No recordings or links added yet.</p>`
+          : assets.map(a => `
+              <div class="asset-item">
+                <div class="asset-item-header">
+                  <div>
+                    <strong style="font-size:13.5px;">${escapeHtml(a.title)}</strong>
+                    <span style="font-size:11px; color:var(--text-secondary); margin-left:6px;">(${a.asset_type === 'audio' ? 'Audio File' : 'External / WeTransfer Link'})</span>
+                  </div>
+                  <button type="button" class="btn-danger" style="padding:4px 9px; font-size:12px;" onclick="deleteVaultAsset('${a.id}', '${escapeHtml(a.storage_path || '')}')">Remove</button>
+                </div>
+                ${a.asset_type === 'audio'
+                  ? `<audio controls preload="none" src="${escapeHtml(a.url)}"></audio>`
+                  : `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px; color:var(--accent-blue); word-break:break-all;">${escapeHtml(a.url)}</a>`}
+              </div>
+            `).join('');
+
+        return `
+          <div class="panel-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:14px;">
+              <div>
+                <h3 style="font-size:18px; font-weight:700;">${escapeHtml(vault.client_name)}</h3>
+                <p style="font-size:13px; color:var(--text-secondary);">${escapeHtml(vault.project_name || 'Client Delivery Folder')}</p>
+                <div style="margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="font-size:12px; color:var(--text-secondary);">Passcode:</span>
+                  <span class="passcode-pill">${escapeHtml(vault.passcode)}</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-success" onclick="copyClientShareMessage('${vault.id}')">Copy Client Link & Passcode</button>
+                <a href="${shareUrl}" target="_blank" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center;">Preview Page</a>
+                <button type="button" class="btn-secondary" onclick="editClientVault('${vault.id}')">Edit</button>
+                <button type="button" class="btn-danger" onclick="confirmDeleteVault('${vault.id}', '${escapeHtml(vault.client_name)}')">Delete</button>
+              </div>
+            </div>
+
+            <!-- Add Recording or WeTransfer Link Controls -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; background:#f8f8fa; padding:12px; border-radius:12px;">
+              <div>
+                <label style="font-size:12px; font-weight:700; display:block; margin-bottom:6px;">Upload Audio Recording (WAV/MP3)</label>
+                <input type="file" accept="audio/*" id="audioInput-${vault.id}" style="font-size:12px; padding:6px;" onchange="uploadAudioToVault('${vault.id}', this)" />
+              </div>
+              <div>
+                <label style="font-size:12px; font-weight:700; display:block; margin-bottom:6px;">Or Add WeTransfer / Drive Link</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="linkTitle-${vault.id}" placeholder="Title (e.g. Final Master)" style="padding:7px 9px; font-size:12.5px;" />
+                  <input type="url" id="linkUrl-${vault.id}" placeholder="https://we.tl/..." style="padding:7px 9px; font-size:12.5px;" />
+                  <button type="button" class="btn-primary" style="padding:7px 11px; font-size:12.5px;" onclick="addLinkToVault('${vault.id}')">Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="asset-list">${assetsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function uploadAudioToVault(vaultId, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file || !supabaseClient || !currentUser) return;
+
+      showToast('Uploading audio file to Supabase Storage...');
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const storagePath = `${currentUser.id}/${vaultId}/${Date.now()}_${cleanName}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from('client-recordings')
+        .upload(storagePath, file);
+
+      if (uploadError) {
+        showToast('Upload failed: ' + uploadError.message, 'error');
+        inputEl.value = '';
+        return;
+      }
+
+      const { data: publicData } = supabaseClient.storage
+        .from('client-recordings')
+        .getPublicUrl(storagePath);
+
+      const { error: dbError } = await supabaseClient
+        .from('client_assets')
+        .insert([{
+          vault_id: vaultId,
+          user_id: currentUser.id,
+          title: file.name,
+          asset_type: 'audio',
+          url: publicData.publicUrl,
+          storage_path: storagePath
+        }]);
+
+      inputEl.value = '';
+      if (dbError) {
+        showToast('Database error: ' + dbError.message, 'error');
+        return;
+      }
+
+      showToast('Recording uploaded to Client Vault!', 'success');
+      loadClientVaults();
+    }
+
+    async function addLinkToVault(vaultId) {
+      const titleInput = document.getElementById(`linkTitle-${vaultId}`);
+      const urlInput = document.getElementById(`linkUrl-${vaultId}`);
+      const title = (titleInput.value || '').trim() || 'WeTransfer Download Package';
+      const url = (urlInput.value || '').trim();
+
+      if (!url || !url.startsWith('http')) {
+        showToast('Please paste a valid https:// WeTransfer or download link.', 'error');
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from('client_assets')
+        .insert([{
+          vault_id: vaultId,
+          user_id: currentUser.id,
+          title,
+          asset_type: 'link',
+          url
+        }]);
+
+      if (error) {
+        showToast('Could not add link: ' + error.message, 'error');
+        return;
+      }
+
+      titleInput.value = '';
+      urlInput.value = '';
+      showToast('Download link added!', 'success');
+      loadClientVaults();
+    }
+
+    async function deleteVaultAsset(assetId, storagePath) {
+      if (storagePath) {
+        await supabaseClient.storage.from('client-recordings').remove([storagePath]);
+      }
+      const { error } = await supabaseClient.from('client_assets').delete().eq('id', assetId);
+      if (error) {
+        showToast('Remove failed: ' + error.message, 'error');
+        return;
+      }
+      showToast('Item removed from vault.');
+      loadClientVaults();
+    }
+
+    function confirmDeleteVault(vaultId, clientName) {
+      openConfirmModal(
+        'Delete Client Vault',
+        `Delete the entire vault and client portal link for "${clientName}"?`,
+        async () => {
+          const { error } = await supabaseClient.from('client_vaults').delete().eq('id', vaultId);
+          if (error) {
+            showToast('Delete failed: ' + error.message, 'error');
+            return;
+          }
+          showToast('Client vault deleted.', 'success');
+          loadClientVaults();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 7. DOCUMENT RENDERING, MOBILE SCALING & PDF EXPORT
+    // =========================================================================
+    function switchMobileTab(tab) {
+      document.body.classList.remove('mobile-tab-edit', 'mobile-tab-preview');
+      document.body.classList.add(tab === 'preview' ? 'mobile-tab-preview' : 'mobile-tab-edit');
+      document.getElementById('tab-edit').classList.toggle('active', tab === 'edit');
+      document.getElementById('tab-preview').classList.toggle('active', tab === 'preview');
+      if (tab === 'preview') scalePreviewToFit();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scalePreviewToFit() {
+      const wrapper = document.getElementById('previewWrapper');
+      const scaler = document.getElementById('previewScaler');
+      const sheet = document.getElementById('document-sheet');
+      if (!wrapper || !scaler || !sheet) return;
+
+      scaler.style.transform = 'none';
+      wrapper.style.height = 'auto';
+
+      const availableWidth = wrapper.clientWidth;
+      const sheetWidth = sheet.offsetWidth;
+
+      if (availableWidth > 0 && sheetWidth > availableWidth) {
+        const scale = availableWidth / sheetWidth;
+        scaler.style.transform = `scale(${scale})`;
+        wrapper.style.height = `${sheet.offsetHeight * scale + 16}px`;
+      } else {
+        scaler.style.transform = 'none';
+        wrapper.style.height = 'auto';
+      }
+    }
+
+    function setDocType(type) {
+      docType = type;
+      document.getElementById('btn-mode-quotation').classList.toggle('active', type === 'Quotation');
+      document.getElementById('btn-mode-invoice').classList.toggle('active', type === 'Invoice');
+      document.getElementById('label-doc-number').textContent =
+        type === 'Quotation' ? 'Quotation Number' : 'Invoice Number';
+      document.getElementById('invoice-status-field').style.display =
+        type === 'Invoice' ? 'flex' : 'none';
+      renderDocument();
+    }
+
+    function renderLineItemsEditor() {
+      const container = document.getElementById('items-container');
+      container.innerHTML = '';
+      lineItems.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-card-top">
+            <input type="text" value="${escapeHtml(item.description)}" placeholder="Service description"
+              oninput="updateLineItem(${index}, 'description', this.value)" />
+            <button type="button" class="btn-remove" title="Remove" onclick="removeLineItem(${index})">&times;</button>
+            <input type="number" value="${item.amount}" min="0" step="100" placeholder="Amount"
+              oninput="updateLineItem(${index}, 'amount', parseFloat(this.value) || 0)" />
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function addLineItem() {
+      lineItems.push({ description: 'Additional Voiceover Segment', amount: 3000 });
+      renderLineItemsEditor();
+      renderDocument();
+    }
+
+    function removeLineItem(index) {
+      if (lineItems.length > 1) {
+        lineItems.splice(index, 1);
+        renderLineItemsEditor();
+        renderDocument();
+      }
+    }
+
+    function updateLineItem(index, field, value) {
+      lineItems[index][field] = value;
+      renderDocument();
+    }
+
+    function handleImageUpload(event) {
+      const files = Array.from(event.target.files);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          uploadedImages.push(e.target.result);
+          renderThumbnails();
+          renderDocument();
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+
+    function removeImage(index) {
+      uploadedImages.splice(index, 1);
+      renderThumbnails();
+      renderDocument();
+    }
+
+    function renderThumbnails() {
+      const thumbList = document.getElementById('thumbList');
+      thumbList.innerHTML = '';
+      uploadedImages.forEach((src, index) => {
+        const div = document.createElement('div');
+        div.className = 'thumb-item';
+        div.innerHTML = `
+          <img src="${src}" alt="Script attachment" />
+          <button type="button" onclick="removeImage(${index})">&times;</button>
+        `;
+        thumbList.appendChild(div);
+      });
+    }
+
+    function formatMoney(val) {
+      return Number(val || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function renderDocument() {
+      const currency = document.getElementById('currency').value;
+      const docNumber = document.getElementById('docNumber').value.trim();
+      const docDate = formatDisplayDate(document.getElementById('docDate').value);
+      const clientName = document.getElementById('clientName').value.trim() || 'Client Name';
+      const projectTitle = document.getElementById('projectTitle').value.trim();
+
+      const enableDiscount = document.getElementById('enableDiscount').checked;
+      document.getElementById('discount-fields').style.display = enableDiscount ? 'grid' : 'none';
+      const discountLabel = document.getElementById('discountLabel').value.trim() || 'Discount';
+      const discountAmount = enableDiscount ? (parseFloat(document.getElementById('discountAmount').value) || 0) : 0;
+
+      const advancePercent = Math.min(100, Math.max(0, parseFloat(document.getElementById('advancePercent').value) || 0));
+      const balancePercent = 100 - advancePercent;
+      const invoiceStage = document.getElementById('invoiceStage').value;
+
+      const revisionFee = parseFloat(document.getElementById('revisionFee').value) || 0;
+      const validityDays = parseInt(document.getElementById('validityDays').value, 10) || 7;
+
+      document.getElementById('preview-doc-type').textContent = docType;
+      document.getElementById('preview-number-label').textContent =
+        docType === 'Quotation' ? 'Quotation Number:' : 'Invoice Number:';
+      document.getElementById('preview-doc-number').textContent = docNumber;
+      document.getElementById('preview-doc-date').textContent = docDate;
+      document.getElementById('preview-client-name').textContent = clientName;
+      document.getElementById('preview-project-title').textContent = projectTitle;
+      document.getElementById('preview-currency-header').textContent = `Amount (${currency})`;
+
+      const statusLine = document.getElementById('preview-status-line');
+      const statusText = document.getElementById('preview-status-text');
+      if (docType === 'Invoice') {
+        statusLine.style.display = 'block';
+        const statusMap = {
+          full: 'Payment Due',
+          advance: `Advance Due (${advancePercent}%)`,
+          balance: `Final Balance Due (${balancePercent}%)`,
+          paid: 'Paid in Full'
+        };
+        statusText.textContent = statusMap[invoiceStage];
+      } else {
+        statusLine.style.display = 'none';
+      }
+
+      const subtotal = lineItems.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+      const totalDue = Math.max(0, subtotal - discountAmount);
+      const advanceAmount = totalDue * (advancePercent / 100);
+      const balanceAmount = totalDue - advanceAmount;
+
+      const tbody = document.getElementById('preview-table-body');
+      tbody.innerHTML = '';
+
+      lineItems.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(item.description)}</td>
+          <td>${formatMoney(item.amount)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (enableDiscount && discountAmount > 0) {
+        const discountPct = subtotal > 0 ? Math.round((discountAmount / subtotal) * 100) : 0;
+        const pctNote = discountPct > 0 ? ` (${discountPct}%)` : '';
+        const trDisc = document.createElement('tr');
+        trDisc.className = 'discount-row';
+        trDisc.innerHTML = `
+          <td>Less: ${escapeHtml(discountLabel)}${pctNote}</td>
+          <td>(${formatMoney(discountAmount)})</td>
+        `;
+        tbody.appendChild(trDisc);
+      }
+
+      const trTotal = document.createElement('tr');
+      trTotal.className = 'total-row';
+      const totalLabel = docType === 'Invoice' && invoiceStage === 'paid' ? 'Total Paid' : 'Total Amount';
+      trTotal.innerHTML = `
+        <td>${totalLabel}</td>
+        <td>${currency} ${formatMoney(totalDue)}</td>
+      `;
+      tbody.appendChild(trTotal);
+
+      if (advancePercent > 0 && advancePercent < 100) {
+        const trSplit = document.createElement('tr');
+        trSplit.className = 'advance-summary-row';
+        trSplit.innerHTML = `
+          <td colspan="2">
+            Payment Breakdown: ${advancePercent}% Advance (${currency} ${formatMoney(advanceAmount)}) and ${balancePercent}% Upon Delivery (${currency} ${formatMoney(balanceAmount)})
+          </td>
+        `;
+        tbody.appendChild(trSplit);
+      }
+
+      const scriptText = document.getElementById('scriptText').value.trim();
+      const scriptSection = document.getElementById('preview-script-section');
+      const scriptTextEl = document.getElementById('preview-script-text');
+      const scriptImagesEl = document.getElementById('preview-script-images');
+
+      if (scriptText || uploadedImages.length > 0) {
+        scriptSection.style.display = 'block';
+        if (scriptText) {
+          scriptTextEl.style.display = 'block';
+          scriptTextEl.textContent = scriptText;
+        } else {
+          scriptTextEl.style.display = 'none';
+        }
+
+        scriptImagesEl.innerHTML = '';
+        uploadedImages.forEach(src => {
+          const img = document.createElement('img');
+          img.src = src;
+          scriptImagesEl.appendChild(img);
+        });
+      } else {
+        scriptSection.style.display = 'none';
+      }
+
+      const termsList = document.getElementById('preview-terms-list');
+      const terms = [
+        'Final audio file delivered in WAV format.',
+        `Script revisions are charged separately at an additional ${currency} ${formatMoney(revisionFee)} per revision, so please make sure to finalize the script before giving confirmation.`
+      ];
+
+      if (advancePercent > 0 && advancePercent < 100) {
+        terms.push(
+          `Payment terms require a ${advancePercent}% advance (${currency} ${formatMoney(advanceAmount)}) to begin work, with the remaining ${balancePercent}% balance (${currency} ${formatMoney(balanceAmount)}) due upon delivery.`
+        );
+      } else if (advancePercent === 100) {
+        terms.push('Full payment is required prior to production.');
+      } else {
+        terms.push('Full payment is due upon delivery of the final audio file.');
+      }
+
+      if (docType === 'Quotation') {
+        terms.push(`This quotation is valid for ${validityDays} days from the issue date.`);
+      } else {
+        terms.push('Please reference the invoice number when making your bank transfer.');
+      }
+
+      termsList.innerHTML = terms.map(t => `<li>${t}</li>`).join('');
+
+      document.getElementById('preview-bank-name').textContent = document.getElementById('bankAccountName').value;
+      document.getElementById('preview-bank-acc').textContent = document.getElementById('bankAccountNumber').value;
+      document.getElementById('preview-bank-branch').textContent = document.getElementById('bankBranch').value;
+
+      const waNum = document.getElementById('whatsappNumber').value.trim();
+      document.getElementById('preview-whatsapp-note').textContent =
+        `Please send the deposit slip via WhatsApp to ${waNum} once payment is completed.`;
+
+      scalePreviewToFit();
+    }
+
+    function downloadPDF() {
+      const wasEditTab = document.body.classList.contains('mobile-tab-edit');
+      if (wasEditTab && window.innerWidth <= 1120) {
+        switchMobileTab('preview');
+      }
+
+      const scaler = document.getElementById('previewScaler');
+      const prevTransform = scaler.style.transform;
+      scaler.style.transform = 'none';
+
+      const element = document.getElementById('document-sheet');
+      const docNum = document.getElementById('docNumber').value.trim() || 'Document';
+      const client = (document.getElementById('clientName').value.trim() || 'Client').replace(/[^a-zA-Z0-9]/g, '_');
+      const filename = `Studio_Sahansa_${docType}_${docNum}_${client}.pdf`;
+
+      const options = {
+        margin: 0,
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, logging: false },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(options).from(element).save().then(() => {
+        scaler.style.transform = prevTransform;
+        scalePreviewToFit();
+        if (wasEditTab && window.innerWidth <= 1120) {
+          switchMobileTab('edit');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. EXPORT READY-TO-DEPLOY HTML FOR SAHANSA.UK
+    // =========================================================================
+    function exportConfiguredHtml() {
+      const { url, key } = getSupabaseCredentials();
+      if (!url || !key || url === 'YOUR_SUPABASE_PROJECT_URL') {
+        showToast('Please connect your Supabase URL and Key first.', 'error');
+        return;
+      }
+      let htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      htmlSource = htmlSource.replace(
+        /const DEFAULT_SUPABASE_URL = '.*?';/,
+        `const DEFAULT_SUPABASE_URL = '${url}';`
+      );
+      htmlSource = htmlSource.replace(
+        /const DEFAULT_SUPABASE_ANON_KEY = '.*?';/,
+        `const DEFAULT_SUPABASE_ANON_KEY = '${key}';`
+      );
+      const blob = new Blob([htmlSource], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Downloaded index.html with your Supabase keys embedded! Upload it to sahansa.uk.', 'success');
+    }
+
+    // =========================================================================
+    // 9. UI HELPERS (Toast, Custom Confirm Modal, HTML Escaping)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      modal.classList.add('open');
+
+      const okBtn = document.getElementById('confirmOkBtn');
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+
+      const cleanup = () => {
+        modal.classList.remove('open');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text == null ? '' : String(text);
+      return div.innerHTML;
+    }
+
+    window.addEventListener('resize', scalePreviewToFit);
+  </script>
+</body>
+</html>

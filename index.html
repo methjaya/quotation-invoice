@@ -46,120 +46,177 @@
       --btn-sec-hover: #dfe3ec;
     }
 
-    /* Dark Mode Theme Variables (Activated via Topbar Switch) */
+    /* True Pitch-Black Dark Mode Theme (Activated via Topbar Switch) */
     body.dark-theme {
-      --bg-app: #0d1017;
-      --bg-panel: #161b26;
-      --bg-subtle: #1e2433;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --border-subtle: #283044;
-      --accent-dark: #f8fafc;
+      --bg-app: #000000;
+      --bg-panel: #0c0c0e;
+      --bg-subtle: #141418;
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --border-subtle: #242429;
+      --accent-dark: #ffffff;
       --accent-sage-bg: rgba(16, 185, 129, 0.16);
       --accent-sage-text: #6ee7b7;
       --accent-amber-bg: rgba(245, 158, 11, 0.16);
       --accent-amber-text: #fcd34d;
-      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32);
-      --shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.48);
-      --topbar-bg: rgba(22, 27, 38, 0.92);
-      --pill-bg: #1e2433;
-      --pill-active-bg: #2d364c;
+      --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.75);
+      --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.9);
+      --topbar-bg: rgba(0, 0, 0, 0.88);
+      --pill-bg: #141418;
+      --pill-active-bg: #26262c;
       --pill-active-text: #ffffff;
-      --input-bg: #1e2433;
-      --btn-sec-bg: #242b3d;
-      --btn-sec-hover: #2f384f;
+      --input-bg: #141418;
+      --btn-sec-bg: #1c1c21;
+      --btn-sec-hover: #2a2a32;
     }
 
-    /* Dark Mode Overrides for Tinted & Specific Surface Cards */
+    /* True Black Dark Mode Overrides for Tinted & Specific Surface Cards */
     body.dark-theme .dash-card,
     body.dark-theme .editor-panel,
     body.dark-theme .record-card,
     body.dark-theme .panel-card,
     body.dark-theme .modal-box,
-    body.dark-theme .portal-card {
-      background: var(--bg-panel);
-      border-color: var(--border-subtle);
-      color: var(--text-primary);
+    body.dark-theme .portal-card,
+    body.dark-theme .auth-card {
+      background: #0c0c0e;
+      border-color: #242429;
+      color: #ffffff;
+    }
+
+    body.dark-theme .auth-wrapper {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+        #000000;
+    }
+
+    body.dark-theme .auth-brand-card,
+    body.dark-theme .dash-hero-card {
+      background: linear-gradient(145deg, #09090b 0%, #141418 60%, #1c1c22 100%);
+      border: 1px solid #27272a;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    body.dark-theme .dash-hero-card::after {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
     }
 
     body.dark-theme .dash-clock-card {
-      background: linear-gradient(180deg, #161b26 0%, #1b2234 100%);
+      background: #0c0c0e;
+      border-color: #242429;
     }
 
     body.dark-theme .kpi-tint-blue {
-      background: linear-gradient(180deg, rgba(2, 132, 199, 0.16) 0%, #161b26 70%);
-      border-color: rgba(56, 189, 248, 0.28);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.09) 0%, #0c0c0e 75%);
+      border-color: rgba(56, 189, 248, 0.24);
     }
-    body.dark-theme .kpi-tint-blue .kpi-value { color: #7dd3fc !important; }
+    body.dark-theme .kpi-tint-blue .kpi-value { color: #38bdf8 !important; }
 
     body.dark-theme .kpi-tint-indigo {
-      background: linear-gradient(180deg, rgba(79, 70, 229, 0.18) 0%, #161b26 70%);
-      border-color: rgba(129, 140, 248, 0.28);
+      background: linear-gradient(180deg, rgba(129, 140, 248, 0.1) 0%, #0c0c0e 75%);
+      border-color: rgba(129, 140, 248, 0.24);
     }
     body.dark-theme .kpi-tint-indigo .kpi-value { color: #a5b4fc !important; }
 
     body.dark-theme .kpi-tint-emerald {
-      background: linear-gradient(180deg, rgba(5, 150, 105, 0.18) 0%, #161b26 70%);
-      border-color: rgba(52, 211, 153, 0.28);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.09) 0%, #0c0c0e 75%);
+      border-color: rgba(52, 211, 153, 0.24);
     }
-    body.dark-theme .kpi-tint-emerald .kpi-value { color: #6ee7b7 !important; }
+    body.dark-theme .kpi-tint-emerald .kpi-value { color: #34d399 !important; }
 
     body.dark-theme .kpi-tint-violet {
-      background: linear-gradient(180deg, rgba(124, 58, 237, 0.18) 0%, #161b26 70%);
-      border-color: rgba(167, 139, 250, 0.28);
+      background: linear-gradient(180deg, rgba(192, 132, 252, 0.09) 0%, #0c0c0e 75%);
+      border-color: rgba(192, 132, 252, 0.24);
     }
-    body.dark-theme .kpi-tint-violet .kpi-value { color: #c4b5fd !important; }
+    body.dark-theme .kpi-tint-violet .kpi-value { color: #c084fc !important; }
 
+    body.dark-theme .preset-item,
     body.dark-theme .item-card,
     body.dark-theme .asset-item,
-    body.dark-theme .file-upload-box {
-      background: var(--bg-subtle);
-      border-color: var(--border-subtle);
+    body.dark-theme .file-upload-box,
+    body.dark-theme .audio-player-card {
+      background: #141418;
+      border-color: #242429;
+      color: #ffffff;
+    }
+
+    body.dark-theme .preset-item:hover {
+      background: #1b1b20;
+      border-color: #52525b;
+    }
+
+    body.dark-theme .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.12);
+    }
+    body.dark-theme .btn-primary:hover:not(:disabled) {
+      background: #e4e4e7;
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.18);
     }
 
     body.dark-theme .passcode-pill {
-      background: rgba(79, 70, 229, 0.2);
-      border-color: rgba(129, 140, 248, 0.35);
-      color: #c7d2fe;
+      background: #18181b;
+      border-color: #3f3f46;
+      color: #e4e4e7;
     }
 
     body.dark-theme .btn-add-line {
-      background: rgba(79, 70, 229, 0.22);
-      color: #c7d2fe;
+      background: #18181b;
+      color: #e4e4e7;
+      border: 1px solid #27272a;
     }
 
     body.dark-theme .btn-danger {
-      background: rgba(220, 38, 38, 0.16);
-      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
     }
 
     body.dark-theme .ss-monogram {
-      background: #1e2433;
-      border-color: #818cf8;
+      background: #000000;
+      border-color: #3f3f46;
       color: #ffffff;
     }
 
     body.dark-theme .mobile-view-bar {
-      background: var(--bg-panel);
+      background: #0c0c0e;
     }
 
     body.dark-theme .client-portal-page {
       background:
-        radial-gradient(circle at 15% 15%, rgba(79, 70, 229, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(5, 150, 105, 0.14) 0%, transparent 45%),
-        #0d1017;
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+        #000000;
     }
 
-    /* Cute Character Sticker Styling */
+    /* Interactive & Animated Character Sticker Styling */
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    @keyframes stickerPop {
+      0% { transform: scale(0.88) rotate(-4deg); }
+      60% { transform: scale(1.06) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
     .mascot-sticker {
       object-fit: contain;
-      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.16));
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
       transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
       user-select: none;
+      cursor: pointer;
+    }
+
+    .mascot-float {
+      animation: stickerFloat 4.2s ease-in-out infinite;
+    }
+
+    .mascot-pop {
+      animation: stickerPop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .mascot-sticker:hover {
-      transform: translateY(-3px) rotate(-2deg) scale(1.03);
+      transform: translateY(-4px) rotate(-3deg) scale(1.06);
     }
 
     .mascot-avatar-pill {
@@ -168,16 +225,24 @@
       gap: 8px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
-      padding: 4px 11px 4px 5px;
+      padding: 4px 12px 4px 5px;
       border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mascot-avatar-pill:hover {
+      border-color: var(--text-secondary);
+      transform: translateY(-1px);
     }
 
     .mascot-avatar-pill img {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: #ffffff;
       object-fit: contain;
+      padding: 1px;
     }
 
     .mascot-mood-bar {
@@ -185,12 +250,13 @@
       gap: 6px;
       align-items: center;
       margin-top: 8px;
+      flex-wrap: wrap;
     }
 
     .mood-chip {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
       padding: 3px;
@@ -201,11 +267,48 @@
 
     .mood-chip.active {
       border-color: #4f46e5;
-      background: rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
+      background: rgba(79, 70, 229, 0.14);
+      transform: scale(1.08);
+    }
+
+    body.dark-theme .mood-chip.active {
+      border-color: #ffffff;
+      background: #27272a;
     }
 
     .mood-chip img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Interactive Sticker Carousel Strip on Login */
+    .login-sticker-strip {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .login-sticker-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .login-sticker-thumb:hover,
+    .login-sticker-thumb.active {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: #ffffff;
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .login-sticker-thumb img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -1390,7 +1493,7 @@
   <div id="public-portal-root" class="client-portal-page" style="display:none;">
     <div class="portal-container">
       <div style="text-align:center; margin-bottom:24px;">
-        <img data-mascot="coffee" alt="Studio Sahansa Mascot" class="mascot-sticker" style="width:94px; height:94px; margin:0 auto 6px; display:block;" />
+        <img id="portalMascotImg" data-mascot="helmet" alt="Studio Sahansa" class="mascot-sticker mascot-float" style="width:110px; height:110px; margin:0 auto 6px; display:block;" onclick="cycleElementMascot(this)" title="Click to switch pose" />
         <div class="studio-name">Studio Sahansa</div>
         <div class="studio-tagline">Client Delivery Vault</div>
       </div>
@@ -1448,10 +1551,10 @@
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
             <span class="ss-badge-light">SS</span>
-            <span style="font-size:12px; color:#c7d2fe; font-weight:600; background:rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Studio Command</span>
+            <span style="font-size:12px; color:#e4e4e7; font-weight:600; background:rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Studio Command</span>
           </div>
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
-            <img data-mascot="laptop" alt="Sahansa Working" class="mascot-sticker" style="width:96px; height:96px; flex-shrink:0;" />
+          <div style="display:flex; align-items:center; gap:16px; margin-bottom:10px;">
+            <img id="loginHeroMascot" data-mascot="laptop" alt="Sahansa Working" class="mascot-sticker mascot-float" style="width:116px; height:116px; flex-shrink:0;" onclick="cycleElementMascot(this)" title="Click to switch Sahansa pose!" />
             <div>
               <h2 style="font-size:26px; font-weight:800; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
                 Studio Sahansa
@@ -1461,18 +1564,27 @@
               </p>
             </div>
           </div>
+          <!-- Interactive Character Pose Switcher -->
+          <div class="login-sticker-strip">
+            <button type="button" class="login-sticker-thumb active" onclick="setLoginMascot('laptop', this)" title="Studio Work"><img src="IMG_8011.jpg" alt="Laptop" /></button>
+            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('coffee', this)" title="Coffee Break"><img src="IMG_8012.jpg" alt="Coffee" /></button>
+            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('bike', this)" title="FZ-S Ride"><img src="IMG_8014.jpg" alt="Bike" /></button>
+            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('helmet', this)" title="Ready to Deliver"><img src="IMG_8017.jpg" alt="Helmet" /></button>
+            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('carrom', this)" title="Carrom Break"><img src="IMG_8018.jpg" alt="Carrom" /></button>
+            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('donut', this)" title="Donut Time"><img src="IMG_8020.jpg" alt="Donut" /></button>
+          </div>
         </div>
 
         <div class="auth-mini-tiles">
           <div class="auth-mini-tile" style="display:flex; align-items:center; gap:10px;">
-            <img data-mascot="coffee" alt="Coffee Break" style="width:42px; height:42px; object-fit:contain;" />
+            <img src="IMG_8012.jpg" alt="Coffee Break" style="width:46px; height:46px; object-fit:contain;" />
             <div>
               <div style="font-size:10.5px; color:#c7d2fe; text-transform:uppercase; letter-spacing:0.06em;">Billing</div>
               <div style="font-size:14px; font-weight:700; margin-top:2px;">Quotes & Invoices</div>
             </div>
           </div>
           <div class="auth-mini-tile" style="display:flex; align-items:center; gap:10px;">
-            <img data-mascot="helmet" alt="Fast Delivery" style="width:42px; height:42px; object-fit:contain;" />
+            <img src="IMG_8014.jpg" alt="Fast Delivery" style="width:46px; height:46px; object-fit:contain;" />
             <div>
               <div style="font-size:10.5px; color:#c7d2fe; text-transform:uppercase; letter-spacing:0.06em;">Delivery</div>
               <div style="font-size:14px; font-weight:700; margin-top:2px;">Client Vaults</div>
@@ -1537,8 +1649,8 @@
   <div id="admin-workspace-root" style="display:none;">
     <header class="topbar">
       <div class="brand-title">
-        <div class="mascot-avatar-pill">
-          <img data-mascot="laptop" alt="Sahansa Avatar" />
+        <div class="mascot-avatar-pill" onclick="cycleTopbarMascot()" title="Click to change avatar pose">
+          <img id="topbarMascotImg" src="IMG_8011.jpg" alt="Sahansa Avatar" />
           <h1 style="font-size:16px;">Studio Sahansa</h1>
         </div>
         <nav class="nav-pills">
@@ -1583,14 +1695,14 @@
                 <h2 style="font-size:28px; font-weight:800; letter-spacing:-0.03em; line-height:1.15; margin-bottom:8px;">
                   Welcome back, Sahansa!
                 </h2>
-                <p style="font-size:14px; color:#e0e7ff; max-width:480px;">
+                <p style="font-size:14px; color:#e4e4e7; max-width:480px;">
                   Create A4 quotations & invoices, convert approved quotes into invoices in one click, and deliver master WAV recordings to clients with unique passcodes.
                 </p>
               </div>
-              <img data-mascot="laptop" alt="Sahansa Working on Laptop" class="mascot-sticker" style="width:136px; height:136px; flex-shrink:0;" />
+              <img src="IMG_8011.jpg" alt="Sahansa Working on Laptop" class="mascot-sticker mascot-float" style="width:146px; height:146px; flex-shrink:0;" onclick="cycleElementMascot(this)" title="Click to cycle pose!" />
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn-secondary" style="background:#ffffff; color:#1e1b4b; padding:11px 18px;" onclick="startNewDocument()">+ Create Quotation</button>
+              <button type="button" class="btn-secondary" style="background:#ffffff; color:#000000; padding:11px 18px;" onclick="startNewDocument()">+ Create Quotation</button>
               <button type="button" class="btn-secondary" style="background:rgba(255,255,255,0.16); color:#ffffff; padding:11px 18px;" onclick="startNewInvoiceDirect()">+ Create Invoice</button>
               <button type="button" class="btn-secondary" style="background:rgba(255,255,255,0.16); color:#ffffff; padding:11px 18px;" onclick="switchWorkspaceView('clientbank')">Open Client Bank &rarr;</button>
             </div>
@@ -1604,18 +1716,18 @@
                 <div id="studioLiveClock" class="mono" style="font-size:26px; font-weight:700; margin-top:4px; letter-spacing:-0.02em;">--:--:--</div>
                 <div id="studioLiveDate" style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">Loading date...</div>
               </div>
-              <img id="studioMoodMascot" data-mascot="coffee" alt="Sahansa Studio Mood" class="mascot-sticker" style="width:76px; height:76px;" />
+              <img id="studioMoodMascot" src="IMG_8012.jpg" alt="Sahansa Studio Mood" class="mascot-sticker" style="width:84px; height:84px;" onclick="cycleElementMascot(this)" />
             </div>
 
             <div>
               <div style="font-size:11px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.05em;">Sahansa Studio Mood</div>
               <div class="mascot-mood-bar">
-                <button type="button" class="mood-chip active" title="Coffee Break" onclick="setStudioMood('coffee', this)"><img data-mascot="coffee" alt="Coffee" /></button>
-                <button type="button" class="mood-chip" title="Working Mode" onclick="setStudioMood('laptop', this)"><img data-mascot="laptop" alt="Laptop" /></button>
-                <button type="button" class="mood-chip" title="FZ-S Ride" onclick="setStudioMood('bike', this)"><img data-mascot="bike" alt="Bike" /></button>
-                <button type="button" class="mood-chip" title="Helmet On" onclick="setStudioMood('helmet', this)"><img data-mascot="helmet" alt="Helmet" /></button>
-                <button type="button" class="mood-chip" title="Carrom Break" onclick="setStudioMood('carrom', this)"><img data-mascot="carrom" alt="Carrom" /></button>
-                <button type="button" class="mood-chip" title="Donut Snack" onclick="setStudioMood('donut', this)"><img data-mascot="donut" alt="Donut" /></button>
+                <button type="button" class="mood-chip active" title="Coffee Break" onclick="setStudioMood('coffee', this)"><img src="IMG_8012.jpg" alt="Coffee" /></button>
+                <button type="button" class="mood-chip" title="Working Mode" onclick="setStudioMood('laptop', this)"><img src="IMG_8011.jpg" alt="Laptop" /></button>
+                <button type="button" class="mood-chip" title="FZ-S Ride" onclick="setStudioMood('bike', this)"><img src="IMG_8014.jpg" alt="Bike" /></button>
+                <button type="button" class="mood-chip" title="Helmet On" onclick="setStudioMood('helmet', this)"><img src="IMG_8017.jpg" alt="Helmet" /></button>
+                <button type="button" class="mood-chip" title="Carrom Break" onclick="setStudioMood('carrom', this)"><img src="IMG_8018.jpg" alt="Carrom" /></button>
+                <button type="button" class="mood-chip" title="Donut Snack" onclick="setStudioMood('donut', this)"><img src="IMG_8020.jpg" alt="Donut" /></button>
               </div>
             </div>
 
@@ -1672,7 +1784,7 @@
           <div class="dash-card dash-presets-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
               <div style="display:flex; align-items:center; gap:10px;">
-                <img data-mascot="donut" alt="Preset Mascot" style="width:42px; height:42px; object-fit:contain;" />
+                <img src="IMG_8020.jpg" alt="Preset Mascot" class="mascot-sticker" style="width:48px; height:48px;" />
                 <div>
                   <div class="kpi-label" style="color:#4f46e5;">Quick Studio Presets</div>
                   <h3 style="font-size:17px; font-weight:700; margin-top:2px;">1-Click Rate Card Loader</h3>
@@ -1723,7 +1835,7 @@
           <div class="dash-card dash-vaults-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
               <div style="display:flex; align-items:center; gap:12px;">
-                <img data-mascot="bike" alt="Fast Delivery Mascot" style="width:48px; height:48px; object-fit:contain;" />
+                <img src="IMG_8014.jpg" alt="Fast Delivery Mascot" class="mascot-sticker" style="width:54px; height:54px;" />
                 <div>
                   <div class="kpi-label" style="color:#059669;">Client Delivery Vaults</div>
                   <h3 style="font-size:17px; font-weight:700; margin-top:2px;">Quick Copy Client Links & Passcodes</h3>
@@ -2018,7 +2130,7 @@
         <div class="bank-layout">
           <div class="panel-card">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-              <img data-mascot="helmet" alt="Vault Mascot" style="width:46px; height:46px; object-fit:contain;" />
+              <img src="IMG_8017.jpg" alt="Vault Mascot" class="mascot-sticker" style="width:52px; height:52px;" />
               <h3 id="vaultFormTitle" style="font-size:17px;">Create Client Vault</h3>
             </div>
             <form onsubmit="saveClientVault(event)" style="display:flex; flex-direction:column; gap:12px;">
@@ -2072,27 +2184,58 @@
       donut: 'IMG_8020.jpg'
     };
 
-    // Crisp fallback SVG if local image file isn't in the same folder
-    const MASCOT_FALLBACK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='52' r='36' fill='%23f59e0b'/%3E%3Cpolygon points='20,30 28,8 42,24' fill='%23f59e0b'/%3E%3Cpolygon points='80,30 72,8 58,24' fill='%23f59e0b'/%3E%3Cellipse cx='50' cy='58' rx='24' ry='20' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='48' r='5' fill='%231e1b4b'/%3E%3Ccircle cx='62' cy='48' r='5' fill='%231e1b4b'/%3E%3Cpolygon points='47,56 53,56 50,60' fill='%23f43f5e'/%3E%3C/svg%3E";
+    const MASCOT_KEYS = Object.keys(SAHANSA_MASCOTS);
+    let topbarMascotIdx = 0;
 
     function hydrateMascotImages() {
       document.querySelectorAll('img[data-mascot]').forEach(img => {
         const key = img.getAttribute('data-mascot');
         if (SAHANSA_MASCOTS[key]) {
           img.src = SAHANSA_MASCOTS[key];
-          img.onerror = function() {
-            this.onerror = null;
-            this.src = MASCOT_FALLBACK_SVG;
-          };
         }
       });
+    }
+
+    function triggerPopAnimation(imgEl) {
+      if (!imgEl) return;
+      imgEl.classList.remove('mascot-pop');
+      void imgEl.offsetWidth;
+      imgEl.classList.add('mascot-pop');
+    }
+
+    function cycleElementMascot(imgEl) {
+      if (!imgEl) return;
+      const currentSrc = imgEl.getAttribute('src') || '';
+      const currentIdx = MASCOT_KEYS.findIndex(k => currentSrc.includes(SAHANSA_MASCOTS[k]));
+      const nextKey = MASCOT_KEYS[(currentIdx + 1) % MASCOT_KEYS.length];
+      imgEl.src = SAHANSA_MASCOTS[nextKey];
+      triggerPopAnimation(imgEl);
+    }
+
+    function cycleTopbarMascot() {
+      topbarMascotIdx = (topbarMascotIdx + 1) % MASCOT_KEYS.length;
+      const img = document.getElementById('topbarMascotImg');
+      if (img) {
+        img.src = SAHANSA_MASCOTS[MASCOT_KEYS[topbarMascotIdx]];
+        triggerPopAnimation(img);
+      }
+    }
+
+    function setLoginMascot(moodKey, btnEl) {
+      const heroImg = document.getElementById('loginHeroMascot');
+      if (heroImg && SAHANSA_MASCOTS[moodKey]) {
+        heroImg.src = SAHANSA_MASCOTS[moodKey];
+        triggerPopAnimation(heroImg);
+      }
+      document.querySelectorAll('.login-sticker-thumb').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
     }
 
     function setStudioMood(moodKey, btnEl) {
       const heroMoodImg = document.getElementById('studioMoodMascot');
       if (heroMoodImg && SAHANSA_MASCOTS[moodKey]) {
-        heroMoodImg.setAttribute('data-mascot', moodKey);
         heroMoodImg.src = SAHANSA_MASCOTS[moodKey];
+        triggerPopAnimation(heroMoodImg);
       }
       document.querySelectorAll('.mood-chip').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
@@ -2426,12 +2569,20 @@
 
       if (isBuilder) {
         scalePreviewToFit();
+        const tb = document.getElementById('topbarMascotImg');
+        if (tb) tb.src = SAHANSA_MASCOTS.laptop;
       } else if (viewName === 'dashboard') {
         updateDashboardMetrics();
+        const tb = document.getElementById('topbarMascotImg');
+        if (tb) tb.src = SAHANSA_MASCOTS.coffee;
       } else if (viewName === 'history') {
         loadDocumentsHistory();
+        const tb = document.getElementById('topbarMascotImg');
+        if (tb) tb.src = SAHANSA_MASCOTS.carrom;
       } else if (viewName === 'clientbank') {
         loadClientVaults();
+        const tb = document.getElementById('topbarMascotImg');
+        if (tb) tb.src = SAHANSA_MASCOTS.bike;
       }
     }
 
@@ -2863,11 +3014,10 @@
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="panel-card" style="grid-column:1/-1; text-align:center; padding:40px;">
-            <img data-mascot="carrom" alt="No Records" class="mascot-sticker" style="width:92px; height:92px; margin:0 auto 10px; display:block;" />
+            <img src="IMG_8018.jpg" alt="No Records" class="mascot-sticker mascot-float" style="width:104px; height:104px; margin:0 auto 10px; display:block;" />
             <p style="color:var(--text-secondary);">No matching quotations or invoices found.</p>
           </div>
         `;
-        hydrateMascotImages();
         return;
       }
 
@@ -3091,11 +3241,10 @@
       if (!vaults || vaults.length === 0) {
         container.innerHTML = `
           <div class="panel-card" style="text-align:center; padding:40px;">
-            <img data-mascot="bike" alt="Empty Vaults" class="mascot-sticker" style="width:96px; height:96px; margin:0 auto 10px; display:block;" />
+            <img src="IMG_8014.jpg" alt="Empty Vaults" class="mascot-sticker mascot-float" style="width:108px; height:108px; margin:0 auto 10px; display:block;" />
             <p style="color:var(--text-secondary);">No client vaults yet. Create your first client vault on the left to upload WAV/MP3 files or WeTransfer links.</p>
           </div>
         `;
-        hydrateMascotImages();
         return;
       }
 
@@ -3311,6 +3460,12 @@
         return;
       }
 
+      const portalImg = document.getElementById('portalMascotImg');
+      if (portalImg) {
+        portalImg.src = SAHANSA_MASCOTS.bike;
+        triggerPopAnimation(portalImg);
+      }
+
       document.getElementById('portal-gate-card').style.display = 'none';
       document.getElementById('portal-content-card').style.display = 'block';
       document.getElementById('portalClientHeading').textContent = data.client_name;
@@ -3365,6 +3520,11 @@
       document.getElementById('portalPasscodeInput').value = '';
       document.getElementById('portal-content-card').style.display = 'none';
       document.getElementById('portal-gate-card').style.display = 'block';
+      const portalImg = document.getElementById('portalMascotImg');
+      if (portalImg) {
+        portalImg.src = SAHANSA_MASCOTS.helmet;
+        triggerPopAnimation(portalImg);
+      }
     }
 
     // =========================================================================

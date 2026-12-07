@@ -181,7 +181,7 @@
         #000000;
     }
 
-    /* Prominent, Cute & Expressive Sticker Styling */
+    /* Prominent, Cute & Expressive Transparent PNG Sticker Styling */
     @keyframes stickerFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-7px) rotate(1.5deg); }
@@ -195,15 +195,15 @@
 
     .mascot-sticker {
       object-fit: contain;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+      background: transparent;
+      filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.18));
       transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
       user-select: none;
       cursor: pointer;
     }
 
-    /* Clean blend for dark-matte stickers in Light Mode & pure black in Dark Mode */
-    .sticker-dark-bg {
-      border-radius: 22px;
+    body.dark-theme .mascot-sticker {
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
     }
 
     .mascot-float {
@@ -240,8 +240,7 @@
       height: 36px;
       border-radius: 50%;
       object-fit: contain;
-      background: #0c0c0e;
-      padding: 2px;
+      background: transparent;
     }
 
     /* Big Featured Character Stage on Dashboard Hero */
@@ -255,10 +254,9 @@
     }
 
     .hero-mascot-stage img {
-      width: 210px;
-      height: 210px;
+      width: 215px;
+      height: 215px;
       object-fit: contain;
-      border-radius: 24px;
     }
 
     /* Large Sticker Showcase on Login */
@@ -271,10 +269,9 @@
     }
 
     .login-mascot-stage img.main-pose {
-      width: 215px;
-      height: 215px;
+      width: 220px;
+      height: 220px;
       object-fit: contain;
-      border-radius: 24px;
     }
 
     .login-sticker-strip {
@@ -308,7 +305,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 10px;
     }
 
     .mascot-mood-bar {
@@ -346,7 +342,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 9px;
     }
 
     /* Builder Sidebar Cute Companion Banner */
@@ -361,10 +356,9 @@
     }
 
     .builder-mascot-banner img {
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       object-fit: contain;
-      border-radius: 14px;
       flex-shrink: 0;
     }
 
@@ -1513,7 +1507,7 @@
   <div id="public-portal-root" class="client-portal-page" style="display:none;">
     <div class="portal-container">
       <div style="text-align:center; margin-bottom:20px;">
-        <img id="portalMascotImg" data-mascot="helmet" alt="Studio Sahansa" class="mascot-sticker mascot-float sticker-dark-bg" style="width:170px; height:170px; margin:0 auto 10px; display:block;" onclick="cycleElementMascot(this)" title="Click to switch pose" />
+        <img id="portalMascotImg" data-mascot="helmet" alt="Studio Sahansa" class="mascot-sticker mascot-float" style="width:170px; height:170px; margin:0 auto 10px; display:block;" onclick="cycleElementMascot(this)" title="Click to switch pose" />
         <div class="studio-name">Studio Sahansa</div>
         <div class="studio-tagline">Client Delivery Vault</div>
       </div>
@@ -1678,8 +1672,8 @@
         <button type="button" class="btn-secondary" id="themeToggleBtnGeneral" onclick="toggleStudioTheme()" title="Switch Light / Dark Theme">🌙 Dark</button>
         <button type="button" class="btn-primary" onclick="startNewDocument()">+ New Quote / Invoice</button>
         <button type="button" class="btn-secondary" onclick="switchWorkspaceView('clientbank')">+ New Client Vault</button>
-        <button type="button" class="btn-secondary" onclick="document.getElementById('avatarUploadInput').click()" title="Upload your 6 character images to Supabase Cloud so they never break">Sync Avatars</button>
-        <input type="file" id="avatarUploadInput" accept="image/*" multiple style="display:none;" onchange="uploadMascotAvatarsToCloud(event)" />
+        <button type="button" class="btn-secondary" onclick="document.getElementById('avatarUploadInput').click()" title="Upload your 6 PNG character images to Supabase Cloud">Sync Avatars</button>
+        <input type="file" id="avatarUploadInput" accept="image/png,image/*" multiple style="display:none;" onchange="uploadMascotAvatarsToCloud(event)" />
         <button type="button" class="btn-secondary" onclick="exportConfiguredHtml()" title="Download HTML file with your Supabase keys embedded">Export HTML</button>
         <button type="button" class="btn-secondary" onclick="handleAdminLogout()">Logout</button>
       </div>
@@ -1724,7 +1718,7 @@
                 <div id="studioLiveClock" class="mono" style="font-size:26px; font-weight:700; margin-top:4px; letter-spacing:-0.02em;">--:--:--</div>
                 <div id="studioLiveDate" style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">Loading date...</div>
               </div>
-              <img id="studioMoodMascot" data-mascot="coffee" alt="Sahansa Studio Mood" class="mascot-sticker sticker-dark-bg" style="width:118px; height:118px;" onclick="cycleElementMascot(this)" title="Click to switch mood!" />
+              <img id="studioMoodMascot" data-mascot="coffee" alt="Sahansa Studio Mood" class="mascot-sticker" style="width:118px; height:118px;" onclick="cycleElementMascot(this)" title="Click to switch mood!" />
             </div>
 
             <div>
@@ -1843,7 +1837,7 @@
           <div class="dash-card dash-vaults-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
               <div style="display:flex; align-items:center; gap:16px;">
-                <img data-mascot="bike" alt="Fast Delivery Mascot" class="mascot-sticker sticker-dark-bg" style="width:96px; height:96px;" onclick="cycleElementMascot(this)" />
+                <img data-mascot="bike" alt="Fast Delivery Mascot" class="mascot-sticker" style="width:96px; height:96px;" onclick="cycleElementMascot(this)" />
                 <div>
                   <div class="kpi-label" style="color:#059669;">Client Delivery Vaults</div>
                   <h3 style="font-size:18px; font-weight:700; margin-top:2px;">Quick Copy Client Links & Passcodes</h3>
@@ -1876,7 +1870,7 @@
         <aside class="editor-panel">
           <!-- Cute Studio Builder Companion Header -->
           <div class="builder-mascot-banner">
-            <img data-mascot="laptop" alt="Sahansa Drafting" class="mascot-sticker sticker-dark-bg" onclick="cycleElementMascot(this)" />
+            <img data-mascot="laptop" alt="Sahansa Drafting" class="mascot-sticker" onclick="cycleElementMascot(this)" />
             <div>
               <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#4f46e5;">Live A4 Composer</div>
               <div style="font-size:14px; font-weight:700; margin-top:2px;">Drafting Studio Document</div>
@@ -2143,7 +2137,7 @@
       <div class="page-container">
         <div class="page-header">
           <div style="display:flex; align-items:center; gap:16px;">
-            <img data-mascot="bike" alt="Client Bank Delivery Mascot" class="mascot-sticker sticker-dark-bg" style="width:100px; height:100px;" onclick="cycleElementMascot(this)" />
+            <img data-mascot="bike" alt="Client Bank Delivery Mascot" class="mascot-sticker" style="width:100px; height:100px;" onclick="cycleElementMascot(this)" />
             <div>
               <h2 style="font-size:22px; letter-spacing:-0.02em;">Client Bank & Delivery Vaults</h2>
               <p style="font-size:13.5px; color:var(--text-secondary);">Upload WAV/MP3 recordings or attach WeTransfer links, and share a private passcode-protected webpage with each client.</p>
@@ -2155,7 +2149,7 @@
         <div class="bank-layout">
           <div class="panel-card">
             <div style="display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:16px;">
-              <img data-mascot="helmet" alt="Vault Mascot" class="mascot-sticker sticker-dark-bg" style="width:120px; height:120px; margin-bottom:8px;" onclick="cycleElementMascot(this)" />
+              <img data-mascot="helmet" alt="Vault Mascot" class="mascot-sticker" style="width:120px; height:120px; margin-bottom:8px;" onclick="cycleElementMascot(this)" />
               <h3 id="vaultFormTitle" style="font-size:18px;">Create Client Vault</h3>
             </div>
             <form onsubmit="saveClientVault(event)" style="display:flex; flex-direction:column; gap:12px;">
@@ -2198,32 +2192,33 @@
 
   <script>
     // =========================================================================
-    // 0. SAHANSA CHARACTER AVATAR PACK (EXACT FILENAMES & EXTENSIONS) & THEME
+    // 0. SAHANSA CHARACTER AVATAR PACK (ALL .PNG FILES) & THEME
     // =========================================================================
     const DEFAULT_SUPABASE_URL = 'https://hgfclwbugzjnlofaeajn.supabase.co';
     const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_VCTcatyjKmo4rC_08KqSJQ_YGg48dPK';
 
-    // Exact filenames & extensions provided:
+    // Exact PNG filenames:
     // cat (1).png = Donut Snack
-    // cat (2).jpg = FZ-S Ride
-    // cat (3).jpg = Working on Laptop
+    // cat (2).png = FZ-S Ride
+    // cat (3).png = Working on Laptop
     // cat (4).png = Carrom Break
-    // cat (5).jpg = Coffee Break
-    // cat (6).jpg = Helmet On
+    // cat (5).png = Coffee Break
+    // cat (6).png = Helmet On
     const MASCOT_FILENAMES = {
       donut: 'cat (1).png',
-      bike: 'cat (2).jpg',
-      laptop: 'cat (3).jpg',
+      bike: 'cat (2).png',
+      laptop: 'cat (3).png',
       carrom: 'cat (4).png',
-      coffee: 'cat (5).jpg',
-      helmet: 'cat (6).jpg'
+      coffee: 'cat (5).png',
+      helmet: 'cat (6).png'
     };
 
     function getMascotUrl(key) {
       const file = MASCOT_FILENAMES[key] || MASCOT_FILENAMES.laptop;
-      const customOverride = localStorage.getItem(`sahansa_cat_v2_${key}`);
+      const customOverride = localStorage.getItem(`sahansa_cat_png_${key}`);
       if (customOverride) return customOverride;
-      return `./${encodeURIComponent(file)}`;
+      const sbUrl = localStorage.getItem('sahansa_sb_url') || DEFAULT_SUPABASE_URL;
+      return `${sbUrl}/storage/v1/object/public/client-recordings/avatars/${encodeURIComponent(file)}`;
     }
 
     const SAHANSA_MASCOTS = new Proxy(MASCOT_FILENAMES, {
@@ -2240,9 +2235,8 @@
       if (!img || img.dataset.fallbackAttached) return;
       img.dataset.fallbackAttached = '1';
       const encoded = encodeURIComponent(file);
-      const sbUrl = localStorage.getItem('sahansa_sb_url') || DEFAULT_SUPABASE_URL;
       const candidates = [
-        `${sbUrl}/storage/v1/object/public/client-recordings/avatars/${encoded}`,
+        `./${encoded}`,
         `./${file}`,
         `./images/${encoded}`,
         `./assets/${encoded}`,
@@ -2268,7 +2262,7 @@
     async function uploadMascotAvatarsToCloud(event) {
       const files = Array.from(event.target.files || []);
       if (!files.length || !supabaseClient || !currentUser) return;
-      showToast(`Syncing ${files.length} character image(s) to Supabase...`);
+      showToast(`Syncing ${files.length} PNG sticker(s) to Supabase...`);
 
       let uploadedCount = 0;
       for (const file of files) {
@@ -2279,14 +2273,14 @@
 
         const { error } = await supabaseClient.storage
           .from('client-recordings')
-          .upload(storagePath, file, { upsert: true });
+          .upload(storagePath, file, { upsert: true, contentType: file.type || 'image/png' });
 
         if (!error) {
           const { data } = supabaseClient.storage
             .from('client-recordings')
             .getPublicUrl(storagePath);
           if (data && data.publicUrl && matchedKey) {
-            localStorage.setItem(`sahansa_cat_v2_${matchedKey}`, `${data.publicUrl}?t=${Date.now()}`);
+            localStorage.setItem(`sahansa_cat_png_${matchedKey}`, `${data.publicUrl}?t=${Date.now()}`);
           }
           uploadedCount++;
         } else {
@@ -2297,7 +2291,7 @@
       event.target.value = '';
       hydrateMascotImages();
       if (uploadedCount > 0) {
-        showToast(`Synced ${uploadedCount} character sticker(s) to cloud!`);
+        showToast(`Synced ${uploadedCount} PNG character sticker(s) to cloud!`);
       } else {
         showToast('Upload failed. Check Storage bucket policies.', true);
       }
@@ -2495,6 +2489,7 @@
       localStorage.setItem('sahansa_sb_url', url);
       localStorage.setItem('sahansa_sb_key', key);
       supabaseClient = window.supabase.createClient(url, key);
+      hydrateMascotImages();
       showToast('Supabase connection saved!');
     }
 
@@ -3340,7 +3335,7 @@
       if (!vaults || vaults.length === 0) {
         container.innerHTML = `
           <div class="panel-card" style="text-align:center; padding:44px;">
-            <img src="${getMascotUrl('bike')}" alt="Empty Vaults" class="mascot-sticker mascot-float sticker-dark-bg" style="width:160px; height:160px; margin:0 auto 12px; display:block;" />
+            <img src="${getMascotUrl('bike')}" alt="Empty Vaults" class="mascot-sticker mascot-float" style="width:160px; height:160px; margin:0 auto 12px; display:block;" />
             <p style="color:var(--text-secondary);">No client vaults yet. Create your first client vault on the left to upload WAV/MP3 files or WeTransfer links.</p>
           </div>
         `;

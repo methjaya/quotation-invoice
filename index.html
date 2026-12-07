@@ -70,7 +70,7 @@
       --btn-sec-hover: #2a2a32;
     }
 
-    /* True Black Dark Mode Overrides for Tinted & Specific Surface Cards */
+    /* True Black Dark Mode Overrides */
     body.dark-theme .dash-card,
     body.dark-theme .editor-panel,
     body.dark-theme .record-card,
@@ -171,12 +171,6 @@
       color: #f87171;
     }
 
-    body.dark-theme .ss-monogram {
-      background: #000000;
-      border-color: #3f3f46;
-      color: #ffffff;
-    }
-
     body.dark-theme .mobile-view-bar {
       background: #0c0c0e;
     }
@@ -187,10 +181,10 @@
         #000000;
     }
 
-    /* Interactive & Animated Character Sticker Styling */
+    /* Prominent, Cute & Expressive Sticker Styling */
     @keyframes stickerFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
     }
 
     @keyframes stickerPop {
@@ -201,10 +195,15 @@
 
     .mascot-sticker {
       object-fit: contain;
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
       transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
       user-select: none;
       cursor: pointer;
+    }
+
+    /* Clean blend for dark-matte stickers in Light Mode & pure black in Dark Mode */
+    .sticker-dark-bg {
+      border-radius: 22px;
     }
 
     .mascot-float {
@@ -216,16 +215,16 @@
     }
 
     .mascot-sticker:hover {
-      transform: translateY(-4px) rotate(-3deg) scale(1.06);
+      transform: translateY(-5px) rotate(-2deg) scale(1.05);
     }
 
     .mascot-avatar-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
-      padding: 4px 12px 4px 5px;
+      padding: 4px 14px 4px 6px;
       border-radius: 999px;
       cursor: pointer;
       transition: border-color 0.2s ease, transform 0.2s ease;
@@ -237,29 +236,96 @@
     }
 
     .mascot-avatar-pill img {
-      width: 30px;
-      height: 30px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: #ffffff;
       object-fit: contain;
-      padding: 1px;
+      background: #0c0c0e;
+      padding: 2px;
+    }
+
+    /* Big Featured Character Stage on Dashboard Hero */
+    .hero-mascot-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-mascot-stage img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      border-radius: 24px;
+    }
+
+    /* Large Sticker Showcase on Login */
+    .login-mascot-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 8px 0 14px;
+    }
+
+    .login-mascot-stage img.main-pose {
+      width: 215px;
+      height: 215px;
+      object-fit: contain;
+      border-radius: 24px;
+    }
+
+    .login-sticker-strip {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .login-sticker-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      padding: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .login-sticker-thumb:hover,
+    .login-sticker-thumb.active {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: #ffffff;
+      transform: translateY(-3px) scale(1.08);
+    }
+
+    .login-sticker-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
     }
 
     .mascot-mood-bar {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       align-items: center;
-      margin-top: 8px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
 
     .mood-chip {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      padding: 3px;
+      border: 1.5px solid var(--border-subtle);
+      padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -280,38 +346,26 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      border-radius: 9px;
     }
 
-    /* Interactive Sticker Carousel Strip on Login */
-    .login-sticker-strip {
+    /* Builder Sidebar Cute Companion Banner */
+    .builder-mascot-banner {
       display: flex;
-      gap: 8px;
       align-items: center;
-      margin-top: 12px;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(2, 132, 199, 0.08) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 14px;
     }
 
-    .login-sticker-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 4px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .login-sticker-thumb:hover,
-    .login-sticker-thumb.active {
-      background: rgba(255, 255, 255, 0.28);
-      border-color: #ffffff;
-      transform: translateY(-2px) scale(1.06);
-    }
-
-    .login-sticker-thumb img {
-      width: 100%;
-      height: 100%;
+    .builder-mascot-banner img {
+      width: 82px;
+      height: 82px;
       object-fit: contain;
+      border-radius: 14px;
+      flex-shrink: 0;
     }
 
     * {
@@ -425,7 +479,7 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 24px;
+      padding: 10px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -441,28 +495,6 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-    }
-
-    .brand-title h1 {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .ss-monogram {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1.5px solid #4f46e5;
-      color: #1e1b4b;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: -0.04em;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.14);
     }
 
     .nav-pills {
@@ -495,7 +527,7 @@
     }
 
     /* =========================================================
-       DASHBOARD GRID SYSTEM (COLORFUL & CLEAN)
+       DASHBOARD GRID SYSTEM
        ========================================================= */
     .dashboard-container {
       max-width: 1360px;
@@ -530,7 +562,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 225px;
+      min-height: 255px;
       position: relative;
       overflow: hidden;
     }
@@ -551,7 +583,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 225px;
+      min-height: 255px;
       background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
     }
 
@@ -661,9 +693,9 @@
 
     .auth-grid {
       width: 100%;
-      max-width: 960px;
+      max-width: 1000px;
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 1.08fr 1fr;
       gap: 20px;
       align-items: stretch;
     }
@@ -672,11 +704,11 @@
       background: linear-gradient(145deg, #1e1b4b 0%, #312e81 55%, #0369a1 100%);
       color: #ffffff;
       border-radius: var(--radius-xl);
-      padding: 34px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
       box-shadow: 0 24px 60px rgba(30, 27, 75, 0.22);
     }
 
@@ -692,31 +724,18 @@
     }
 
     .ss-badge-light {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: #ffffff;
       color: #1e1b4b;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: -0.04em;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
-    }
-
-    .auth-mini-tiles {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .auth-mini-tile {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 13px;
     }
 
     .client-lookup-box {
@@ -1458,6 +1477,7 @@
     @media (max-width: 580px) {
       .field-row { grid-template-columns: 1fr; }
       .dash-kpi-card { grid-column: span 12; }
+      .hero-mascot-stage img { width: 150px; height: 150px; }
     }
 
     @media print {
@@ -1492,8 +1512,8 @@
        ========================================================= -->
   <div id="public-portal-root" class="client-portal-page" style="display:none;">
     <div class="portal-container">
-      <div style="text-align:center; margin-bottom:24px;">
-        <img id="portalMascotImg" data-mascot="helmet" alt="Studio Sahansa" class="mascot-sticker mascot-float" style="width:110px; height:110px; margin:0 auto 6px; display:block;" onclick="cycleElementMascot(this)" title="Click to switch pose" />
+      <div style="text-align:center; margin-bottom:20px;">
+        <img id="portalMascotImg" data-mascot="helmet" alt="Studio Sahansa" class="mascot-sticker mascot-float sticker-dark-bg" style="width:170px; height:170px; margin:0 auto 10px; display:block;" onclick="cycleElementMascot(this)" title="Click to switch pose" />
         <div class="studio-name">Studio Sahansa</div>
         <div class="studio-tagline">Client Delivery Vault</div>
       </div>
@@ -1546,48 +1566,32 @@
        ========================================================= -->
   <div id="admin-auth-root" class="auth-wrapper" style="display:none;">
     <div class="auth-grid">
-      <!-- Left Studio Brand & Quick Vault Lookup Card -->
+      <!-- Left Studio Brand & Prominent Character Showcase -->
       <div class="auth-brand-card">
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <span class="ss-badge-light">SS</span>
             <span style="font-size:12px; color:#e4e4e7; font-weight:600; background:rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Studio Command</span>
           </div>
-          <div style="display:flex; align-items:center; gap:16px; margin-bottom:10px;">
-            <img id="loginHeroMascot" data-mascot="laptop" alt="Sahansa Working" class="mascot-sticker mascot-float" style="width:116px; height:116px; flex-shrink:0;" onclick="cycleElementMascot(this)" title="Click to switch Sahansa pose!" />
-            <div>
-              <h2 style="font-size:26px; font-weight:800; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
-                Studio Sahansa
-              </h2>
-              <p style="font-size:13.5px; color:#e0e7ff; line-height:1.5;">
-                Voiceover quotations, A4 PDF invoicing, cloud history, and passcode-protected client vaults.
-              </p>
-            </div>
-          </div>
-          <!-- Interactive Character Pose Switcher -->
-          <div class="login-sticker-strip">
-            <button type="button" class="login-sticker-thumb active" onclick="setLoginMascot('laptop', this)" title="Studio Work"><img src="IMG_8011.JPG" alt="Laptop" /></button>
-            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('coffee', this)" title="Coffee Break"><img src="IMG_8012.JPG''''" alt="Coffee" /></button>
-            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('bike', this)" title="FZ-S Ride"><img src="IMG_8014.JPG''''" alt="Bike" /></button>
-            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('helmet', this)" title="Ready to Deliver"><img src="IMG_8017.JPG''''" alt="Helmet" /></button>
-            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('carrom', this)" title="Carrom Break"><img src="IMG_8018.JPG''''" alt="Carrom" /></button>
-            <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('donut', this)" title="Donut Time"><img src="IMG_8020.JPG''''" alt="Donut" /></button>
-          </div>
-        </div>
 
-        <div class="auth-mini-tiles">
-          <div class="auth-mini-tile" style="display:flex; align-items:center; gap:10px;">
-            <img src="IMG_8012.JPG''''" alt="Coffee Break" style="width:46px; height:46px; object-fit:contain;" />
-            <div>
-              <div style="font-size:10.5px; color:#c7d2fe; text-transform:uppercase; letter-spacing:0.06em;">Billing</div>
-              <div style="font-size:14px; font-weight:700; margin-top:2px;">Quotes & Invoices</div>
-            </div>
-          </div>
-          <div class="auth-mini-tile" style="display:flex; align-items:center; gap:10px;">
-            <img src="IMG_8014.JPG" alt="Fast Delivery" style="width:46px; height:46px; object-fit:contain;" />
-            <div>
-              <div style="font-size:10.5px; color:#c7d2fe; text-transform:uppercase; letter-spacing:0.06em;">Delivery</div>
-              <div style="font-size:14px; font-weight:700; margin-top:2px;">Client Vaults</div>
+          <!-- Big Centered Character Stage -->
+          <div class="login-mascot-stage">
+            <img id="loginHeroMascot" data-mascot="laptop" alt="Sahansa Working" class="mascot-sticker mascot-float main-pose" onclick="cycleElementMascot(this)" title="Click to switch Sahansa pose!" />
+            <h2 style="font-size:26px; font-weight:800; letter-spacing:-0.03em; line-height:1.15; margin-top:10px;">
+              Studio Sahansa
+            </h2>
+            <p style="font-size:13.5px; color:#e0e7ff; line-height:1.5; max-width:380px; margin-top:4px;">
+              Voiceover quotations, A4 PDF invoicing, cloud history, and passcode-protected client vaults.
+            </p>
+
+            <!-- Interactive 6-Pose Sticker Strip -->
+            <div class="login-sticker-strip">
+              <button type="button" class="login-sticker-thumb active" onclick="setLoginMascot('laptop', this)" title="Studio Work"><img data-mascot="laptop" alt="Laptop" /></button>
+              <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('coffee', this)" title="Coffee Break"><img data-mascot="coffee" alt="Coffee" /></button>
+              <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('bike', this)" title="FZ-S Ride"><img data-mascot="bike" alt="Bike" /></button>
+              <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('helmet', this)" title="Helmet On"><img data-mascot="helmet" alt="Helmet" /></button>
+              <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('carrom', this)" title="Carrom Break"><img data-mascot="carrom" alt="Carrom" /></button>
+              <button type="button" class="login-sticker-thumb" onclick="setLoginMascot('donut', this)" title="Donut Time"><img data-mascot="donut" alt="Donut" /></button>
             </div>
           </div>
         </div>
@@ -1611,7 +1615,7 @@
           <p style="font-size:13.5px; color:var(--text-secondary); margin-top:4px;">Enter your Studio Sahansa admin credentials to manage documents and client vaults.</p>
         </div>
 
-        <!-- Optional Supabase Config Panel (Hidden when keys are already configured) -->
+        <!-- Optional Supabase Config Panel -->
         <details id="supabase-setup-box" style="margin-bottom:18px; background:var(--bg-subtle); border:1px solid var(--border-subtle); border-radius:12px; padding:12px;">
           <summary style="font-size:12.5px; font-weight:700; cursor:pointer; color:var(--text-primary);">Database Connection Settings</summary>
           <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
@@ -1650,7 +1654,7 @@
     <header class="topbar">
       <div class="brand-title">
         <div class="mascot-avatar-pill" onclick="cycleTopbarMascot()" title="Click to change avatar pose">
-          <img id="topbarMascotImg" src="IMG_8011.JPG" alt="Sahansa Avatar" />
+          <img id="topbarMascotImg" data-mascot="coffee" alt="Sahansa Avatar" />
           <h1 style="font-size:16px;">Studio Sahansa</h1>
         </div>
         <nav class="nav-pills">
@@ -1674,6 +1678,8 @@
         <button type="button" class="btn-secondary" id="themeToggleBtnGeneral" onclick="toggleStudioTheme()" title="Switch Light / Dark Theme">🌙 Dark</button>
         <button type="button" class="btn-primary" onclick="startNewDocument()">+ New Quote / Invoice</button>
         <button type="button" class="btn-secondary" onclick="switchWorkspaceView('clientbank')">+ New Client Vault</button>
+        <button type="button" class="btn-secondary" onclick="document.getElementById('avatarUploadInput').click()" title="Upload your 6 character images to Supabase Cloud so they never break">Sync Avatars</button>
+        <input type="file" id="avatarUploadInput" accept="image/*" multiple style="display:none;" onchange="uploadMascotAvatarsToCloud(event)" />
         <button type="button" class="btn-secondary" onclick="exportConfiguredHtml()" title="Download HTML file with your Supabase keys embedded">Export HTML</button>
         <button type="button" class="btn-secondary" onclick="handleAdminLogout()">Logout</button>
       </div>
@@ -1684,24 +1690,26 @@
       <div class="dashboard-container">
         <div class="dashboard-grid">
 
-          <!-- Tile 1: Studio Command Hero -->
+          <!-- Tile 1: Studio Command Hero with Large Featured Character -->
           <div class="dash-card dash-hero-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
-              <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:260px;">
                 <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; margin-bottom:14px;">
                   <span class="status-dot-live"></span>
                   <span>Cloud Synced • Supabase Connected</span>
                 </div>
-                <h2 style="font-size:28px; font-weight:800; letter-spacing:-0.03em; line-height:1.15; margin-bottom:8px;">
+                <h2 style="font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.15; margin-bottom:8px;">
                   Welcome back, Sahansa!
                 </h2>
-                <p style="font-size:14px; color:#e4e4e7; max-width:480px;">
+                <p style="font-size:14.5px; color:#e4e4e7; max-width:480px;">
                   Create A4 quotations & invoices, convert approved quotes into invoices in one click, and deliver master WAV recordings to clients with unique passcodes.
                 </p>
               </div>
-              <img src="IMG_8011.JPG" alt="Sahansa Working on Laptop" class="mascot-sticker mascot-float" style="width:146px; height:146px; flex-shrink:0;" onclick="cycleElementMascot(this)" title="Click to cycle pose!" />
+              <div class="hero-mascot-stage">
+                <img data-mascot="laptop" alt="Sahansa Working on Laptop" class="mascot-sticker mascot-float" onclick="cycleElementMascot(this)" title="Click to cycle Sahansa pose!" />
+              </div>
             </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
               <button type="button" class="btn-secondary" style="background:#ffffff; color:#000000; padding:11px 18px;" onclick="startNewDocument()">+ Create Quotation</button>
               <button type="button" class="btn-secondary" style="background:rgba(255,255,255,0.16); color:#ffffff; padding:11px 18px;" onclick="startNewInvoiceDirect()">+ Create Invoice</button>
               <button type="button" class="btn-secondary" style="background:rgba(255,255,255,0.16); color:#ffffff; padding:11px 18px;" onclick="switchWorkspaceView('clientbank')">Open Client Bank &rarr;</button>
@@ -1710,24 +1718,24 @@
 
           <!-- Tile 2: Live Studio Clock, Mood Switcher & Next Doc Number -->
           <div class="dash-card dash-clock-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
               <div>
                 <div class="kpi-label" style="color:#4f46e5;">Colombo Studio Time</div>
                 <div id="studioLiveClock" class="mono" style="font-size:26px; font-weight:700; margin-top:4px; letter-spacing:-0.02em;">--:--:--</div>
                 <div id="studioLiveDate" style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">Loading date...</div>
               </div>
-              <img id="studioMoodMascot" src="IMG_8012.JPG" alt="Sahansa Studio Mood" class="mascot-sticker" style="width:84px; height:84px;" onclick="cycleElementMascot(this)" />
+              <img id="studioMoodMascot" data-mascot="coffee" alt="Sahansa Studio Mood" class="mascot-sticker sticker-dark-bg" style="width:118px; height:118px;" onclick="cycleElementMascot(this)" title="Click to switch mood!" />
             </div>
 
             <div>
               <div style="font-size:11px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.05em;">Sahansa Studio Mood</div>
               <div class="mascot-mood-bar">
-                <button type="button" class="mood-chip active" title="Coffee Break" onclick="setStudioMood('coffee', this)"><img src="IMG_8012.JPG" alt="Coffee" /></button>
-                <button type="button" class="mood-chip" title="Working Mode" onclick="setStudioMood('laptop', this)"><img src="IMG_8011.JPG" alt="Laptop" /></button>
-                <button type="button" class="mood-chip" title="FZ-S Ride" onclick="setStudioMood('bike', this)"><img src="IMG_8014.JPG" alt="Bike" /></button>
-                <button type="button" class="mood-chip" title="Helmet On" onclick="setStudioMood('helmet', this)"><img src="IMG_8017.JPG" alt="Helmet" /></button>
-                <button type="button" class="mood-chip" title="Carrom Break" onclick="setStudioMood('carrom', this)"><img src="IMG_8018.JPG" alt="Carrom" /></button>
-                <button type="button" class="mood-chip" title="Donut Snack" onclick="setStudioMood('donut', this)"><img src="IMG_8020.JPG" alt="Donut" /></button>
+                <button type="button" class="mood-chip active" title="Coffee Break" onclick="setStudioMood('coffee', this)"><img data-mascot="coffee" alt="Coffee" /></button>
+                <button type="button" class="mood-chip" title="Working Mode" onclick="setStudioMood('laptop', this)"><img data-mascot="laptop" alt="Laptop" /></button>
+                <button type="button" class="mood-chip" title="FZ-S Ride" onclick="setStudioMood('bike', this)"><img data-mascot="bike" alt="Bike" /></button>
+                <button type="button" class="mood-chip" title="Helmet On" onclick="setStudioMood('helmet', this)"><img data-mascot="helmet" alt="Helmet" /></button>
+                <button type="button" class="mood-chip" title="Carrom Break" onclick="setStudioMood('carrom', this)"><img data-mascot="carrom" alt="Carrom" /></button>
+                <button type="button" class="mood-chip" title="Donut Snack" onclick="setStudioMood('donut', this)"><img data-mascot="donut" alt="Donut" /></button>
               </div>
             </div>
 
@@ -1780,11 +1788,11 @@
             <div style="font-size:12.5px; color:var(--text-secondary);">Passcode-protected portals</div>
           </div>
 
-          <!-- Tile 7: 1-Click Voiceover Package Presets -->
+          <!-- Tile 7: 1-Click Voiceover Package Presets with Donut Cat -->
           <div class="dash-card dash-presets-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <img src="IMG_8020.JPG" alt="Preset Mascot" class="mascot-sticker" style="width:48px; height:48px;" />
+              <div style="display:flex; align-items:center; gap:14px;">
+                <img data-mascot="donut" alt="Preset Mascot" class="mascot-sticker" style="width:88px; height:88px;" onclick="cycleElementMascot(this)" />
                 <div>
                   <div class="kpi-label" style="color:#4f46e5;">Quick Studio Presets</div>
                   <h3 style="font-size:17px; font-weight:700; margin-top:2px;">1-Click Rate Card Loader</h3>
@@ -1831,17 +1839,18 @@
             </div>
           </div>
 
-          <!-- Tile 9: Active Client Vaults Quick Share -->
+          <!-- Tile 9: Active Client Vaults Quick Share with FZ-S Bike Cat -->
           <div class="dash-card dash-vaults-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <img src="IMG_8014.JPG" alt="Fast Delivery Mascot" class="mascot-sticker" style="width:54px; height:54px;" />
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <img data-mascot="bike" alt="Fast Delivery Mascot" class="mascot-sticker sticker-dark-bg" style="width:96px; height:96px;" onclick="cycleElementMascot(this)" />
                 <div>
                   <div class="kpi-label" style="color:#059669;">Client Delivery Vaults</div>
-                  <h3 style="font-size:17px; font-weight:700; margin-top:2px;">Quick Copy Client Links & Passcodes</h3>
+                  <h3 style="font-size:18px; font-weight:700; margin-top:2px;">Quick Copy Client Links & Passcodes</h3>
+                  <p style="font-size:12.5px; color:var(--text-secondary);">Instant delivery of master WAV/MP3 files with unique passcodes.</p>
                 </div>
               </div>
-              <button type="button" class="btn-primary" style="padding:8px 14px; font-size:12.5px;" onclick="switchWorkspaceView('clientbank')">Manage All Vaults &rarr;</button>
+              <button type="button" class="btn-primary" style="padding:9px 16px; font-size:13px;" onclick="switchWorkspaceView('clientbank')">Manage All Vaults &rarr;</button>
             </div>
             <div id="dashRecentVaultsGrid" class="cards-grid">
               <p style="font-size:13.5px; color:var(--text-secondary);">Loading client vaults...</p>
@@ -1865,6 +1874,16 @@
       <main class="workspace">
         <!-- Left Controls Panel -->
         <aside class="editor-panel">
+          <!-- Cute Studio Builder Companion Header -->
+          <div class="builder-mascot-banner">
+            <img data-mascot="laptop" alt="Sahansa Drafting" class="mascot-sticker sticker-dark-bg" onclick="cycleElementMascot(this)" />
+            <div>
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#4f46e5;">Live A4 Composer</div>
+              <div style="font-size:14px; font-weight:700; margin-top:2px;">Drafting Studio Document</div>
+              <div style="font-size:12px; color:var(--text-secondary);">Changes update the A4 sheet on the right in real time.</div>
+            </div>
+          </div>
+
           <div id="editing-indicator" style="display:none; background:#eef2ff; border:1px solid #c7d2fe; color:#3730a3; padding:8px 12px; border-radius:9px; font-size:12.5px; font-weight:600; justify-content:space-between; align-items:center;">
             <span id="editing-indicator-text">Editing Saved Document</span>
             <button type="button" style="background:transparent; color:#3730a3; text-decoration:underline; padding:0; font-size:12px;" onclick="startNewDocument()">Cancel Edit</button>
@@ -2095,9 +2114,12 @@
     <div id="view-history" class="view-section">
       <div class="page-container">
         <div class="page-header">
-          <div>
-            <h2 style="font-size:22px; letter-spacing:-0.02em;">Quotations & Invoices History</h2>
-            <p style="font-size:13.5px; color:var(--text-secondary);">Search, edit, duplicate, convert quotations to invoices, or delete saved records.</p>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <img data-mascot="carrom" alt="History Carrom Mascot" class="mascot-sticker" style="width:94px; height:94px;" onclick="cycleElementMascot(this)" />
+            <div>
+              <h2 style="font-size:22px; letter-spacing:-0.02em;">Quotations & Invoices History</h2>
+              <p style="font-size:13.5px; color:var(--text-secondary);">Search, edit, duplicate, convert quotations to invoices, or delete saved records.</p>
+            </div>
           </div>
           <button type="button" class="btn-primary" onclick="startNewDocument()">+ Create New Document</button>
         </div>
@@ -2120,18 +2142,21 @@
     <div id="view-clientbank" class="view-section">
       <div class="page-container">
         <div class="page-header">
-          <div>
-            <h2 style="font-size:22px; letter-spacing:-0.02em;">Client Bank & Delivery Vaults</h2>
-            <p style="font-size:13.5px; color:var(--text-secondary);">Upload WAV/MP3 recordings or attach WeTransfer links, and share a private passcode-protected webpage with each client.</p>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <img data-mascot="bike" alt="Client Bank Delivery Mascot" class="mascot-sticker sticker-dark-bg" style="width:100px; height:100px;" onclick="cycleElementMascot(this)" />
+            <div>
+              <h2 style="font-size:22px; letter-spacing:-0.02em;">Client Bank & Delivery Vaults</h2>
+              <p style="font-size:13.5px; color:var(--text-secondary);">Upload WAV/MP3 recordings or attach WeTransfer links, and share a private passcode-protected webpage with each client.</p>
+            </div>
           </div>
           <button type="button" class="btn-secondary" onclick="loadClientVaults()">Refresh Vaults</button>
         </div>
 
         <div class="bank-layout">
           <div class="panel-card">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-              <img src="IMG_8017.JPG" alt="Vault Mascot" class="mascot-sticker" style="width:52px; height:52px;" />
-              <h3 id="vaultFormTitle" style="font-size:17px;">Create Client Vault</h3>
+            <div style="display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:16px;">
+              <img data-mascot="helmet" alt="Vault Mascot" class="mascot-sticker sticker-dark-bg" style="width:120px; height:120px; margin-bottom:8px;" onclick="cycleElementMascot(this)" />
+              <h3 id="vaultFormTitle" style="font-size:18px;">Create Client Vault</h3>
             </div>
             <form onsubmit="saveClientVault(event)" style="display:flex; flex-direction:column; gap:12px;">
               <input type="hidden" id="editingVaultId" />
@@ -2173,58 +2198,137 @@
 
   <script>
     // =========================================================================
-    // 0. SAHANSA CHARACTER AVATAR PACK & THEME CONTROLLER
+    // 0. SAHANSA CHARACTER AVATAR PACK (EXACT FILENAMES & EXTENSIONS) & THEME
     // =========================================================================
-    const SAHANSA_MASCOTS = {
-      laptop: 'IMG_8011.JPG',
-      coffee: 'IMG_8012.JPG',
-      bike: 'IMG_8014.JPG',
-      helmet: 'IMG_8017.JPG',
-      carrom: 'IMG_8018.JPG',
-      donut: 'IMG_8020.JPG'
+    const DEFAULT_SUPABASE_URL = 'https://hgfclwbugzjnlofaeajn.supabase.co';
+    const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_VCTcatyjKmo4rC_08KqSJQ_YGg48dPK';
+
+    // Exact filenames & extensions provided:
+    // cat (1).png = Donut Snack
+    // cat (2).jpg = FZ-S Ride
+    // cat (3).jpg = Working on Laptop
+    // cat (4).png = Carrom Break
+    // cat (5).jpg = Coffee Break
+    // cat (6).jpg = Helmet On
+    const MASCOT_FILENAMES = {
+      donut: 'cat (1).png',
+      bike: 'cat (2).jpg',
+      laptop: 'cat (3).jpg',
+      carrom: 'cat (4).png',
+      coffee: 'cat (5).jpg',
+      helmet: 'cat (6).jpg'
     };
 
-    const MASCOT_KEYS = Object.keys(SAHANSA_MASCOTS);
-    let topbarMascotIdx = 0;
+    function getMascotUrl(key) {
+      const file = MASCOT_FILENAMES[key] || MASCOT_FILENAMES.laptop;
+      const customOverride = localStorage.getItem(`sahansa_cat_v2_${key}`);
+      if (customOverride) return customOverride;
+      return `./${encodeURIComponent(file)}`;
+    }
+
+    const SAHANSA_MASCOTS = new Proxy(MASCOT_FILENAMES, {
+      get(target, prop) {
+        if (prop in target) return getMascotUrl(prop);
+        return target[prop];
+      }
+    });
+
+    const MASCOT_KEYS = ['laptop', 'coffee', 'bike', 'helmet', 'carrom', 'donut'];
+    let topbarMascotIdx = 1;
+
+    function attachSmartFallback(img, file) {
+      if (!img || img.dataset.fallbackAttached) return;
+      img.dataset.fallbackAttached = '1';
+      const encoded = encodeURIComponent(file);
+      const sbUrl = localStorage.getItem('sahansa_sb_url') || DEFAULT_SUPABASE_URL;
+      const candidates = [
+        `${sbUrl}/storage/v1/object/public/client-recordings/avatars/${encoded}`,
+        `./${file}`,
+        `./images/${encoded}`,
+        `./assets/${encoded}`,
+        `/${encoded}`
+      ];
+      let attempt = 0;
+      img.onerror = function() {
+        if (attempt < candidates.length) {
+          img.src = candidates[attempt++];
+        }
+      };
+    }
 
     function hydrateMascotImages() {
       document.querySelectorAll('img[data-mascot]').forEach(img => {
         const key = img.getAttribute('data-mascot');
-        if (SAHANSA_MASCOTS[key]) {
-          img.src = SAHANSA_MASCOTS[key];
-        }
+        const file = MASCOT_FILENAMES[key] || MASCOT_FILENAMES.laptop;
+        attachSmartFallback(img, file);
+        img.src = getMascotUrl(key);
       });
     }
 
-    function triggerPopAnimation(imgEl) {
-      if (!imgEl) return;
-      imgEl.classList.remove('mascot-pop');
-      void imgEl.offsetWidth;
-      imgEl.classList.add('mascot-pop');
-    }
+    async function uploadMascotAvatarsToCloud(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length || !supabaseClient || !currentUser) return;
+      showToast(`Syncing ${files.length} character image(s) to Supabase...`);
 
-    function cycleElementMascot(imgEl) {
-      if (!imgEl) return;
-      const currentSrc = imgEl.getAttribute('src') || '';
-      const currentIdx = MASCOT_KEYS.findIndex(k => currentSrc.includes(SAHANSA_MASCOTS[k]));
-      const nextKey = MASCOT_KEYS[(currentIdx + 1) % MASCOT_KEYS.length];
-      imgEl.src = SAHANSA_MASCOTS[nextKey];
-      triggerPopAnimation(imgEl);
+      let uploadedCount = 0;
+      for (const file of files) {
+        const lowerName = file.name.toLowerCase();
+        const matchedKey = MASCOT_KEYS.find(k => MASCOT_FILENAMES[k].toLowerCase() === lowerName);
+        const targetFileName = matchedKey ? MASCOT_FILENAMES[matchedKey] : file.name;
+        const storagePath = `avatars/${targetFileName}`;
+
+        const { error } = await supabaseClient.storage
+          .from('client-recordings')
+          .upload(storagePath, file, { upsert: true });
+
+        if (!error) {
+          const { data } = supabaseClient.storage
+            .from('client-recordings')
+            .getPublicUrl(storagePath);
+          if (data && data.publicUrl && matchedKey) {
+            localStorage.setItem(`sahansa_cat_v2_${matchedKey}`, `${data.publicUrl}?t=${Date.now()}`);
+          }
+          uploadedCount++;
+        } else {
+          console.error('Avatar upload error:', error);
+        }
+      }
+
+      event.target.value = '';
+      hydrateMascotImages();
+      if (uploadedCount > 0) {
+        showToast(`Synced ${uploadedCount} character sticker(s) to cloud!`);
+      } else {
+        showToast('Upload failed. Check Storage bucket policies.', true);
+      }
     }
 
     function cycleTopbarMascot() {
       topbarMascotIdx = (topbarMascotIdx + 1) % MASCOT_KEYS.length;
+      const key = MASCOT_KEYS[topbarMascotIdx];
       const img = document.getElementById('topbarMascotImg');
       if (img) {
-        img.src = SAHANSA_MASCOTS[MASCOT_KEYS[topbarMascotIdx]];
+        img.setAttribute('data-mascot', key);
+        img.src = getMascotUrl(key);
         triggerPopAnimation(img);
       }
+    }
+
+    function cycleElementMascot(imgEl) {
+      if (!imgEl) return;
+      const currentKey = imgEl.getAttribute('data-mascot') || 'laptop';
+      const idx = MASCOT_KEYS.indexOf(currentKey);
+      const nextKey = MASCOT_KEYS[(idx + 1) % MASCOT_KEYS.length];
+      imgEl.setAttribute('data-mascot', nextKey);
+      imgEl.src = getMascotUrl(nextKey);
+      triggerPopAnimation(imgEl);
     }
 
     function setLoginMascot(moodKey, btnEl) {
       const heroImg = document.getElementById('loginHeroMascot');
       if (heroImg && SAHANSA_MASCOTS[moodKey]) {
-        heroImg.src = SAHANSA_MASCOTS[moodKey];
+        heroImg.setAttribute('data-mascot', moodKey);
+        heroImg.src = getMascotUrl(moodKey);
         triggerPopAnimation(heroImg);
       }
       document.querySelectorAll('.login-sticker-thumb').forEach(b => b.classList.remove('active'));
@@ -2234,11 +2338,18 @@
     function setStudioMood(moodKey, btnEl) {
       const heroMoodImg = document.getElementById('studioMoodMascot');
       if (heroMoodImg && SAHANSA_MASCOTS[moodKey]) {
-        heroMoodImg.src = SAHANSA_MASCOTS[moodKey];
+        heroMoodImg.setAttribute('data-mascot', moodKey);
+        heroMoodImg.src = getMascotUrl(moodKey);
         triggerPopAnimation(heroMoodImg);
       }
       document.querySelectorAll('.mood-chip').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+    }
+
+    function triggerPopAnimation(el) {
+      el.classList.remove('mascot-pop');
+      void el.offsetWidth;
+      el.classList.add('mascot-pop');
     }
 
     function initStudioTheme() {
@@ -2266,9 +2377,6 @@
     // =========================================================================
     // 1. SUPABASE CONFIGURATION & STATE
     // =========================================================================
-    const DEFAULT_SUPABASE_URL = 'https://hgfclwbugzjnlofaeajn.supabase.co';
-    const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_VCTcatyjKmo4rC_08KqSJQ_YGg48dPK';
-
     let supabaseClient = null;
     let currentUser = null;
     let activePortalSlug = '';
@@ -2303,13 +2411,11 @@
           supabaseClient = window.supabase.createClient(savedUrl, savedKey);
         }
 
-        // Route 1: Public Client Portal (?portal=slug)
         if (portalSlug) {
           openClientPortalView(portalSlug);
           return;
         }
 
-        // Route 2: Admin Auth / Workspace
         showAdminAuth();
         if (supabaseClient) {
           const { data } = await supabaseClient.auth.getSession();
@@ -2353,7 +2459,6 @@
         showToast('Please enter your Folder ID first.', true);
         return;
       }
-      // Support pasting full URL like https://sahansa.uk/?portal=my-slug
       if (raw.includes('portal=')) {
         try {
           const extracted = raw.split('portal=')[1].split('&')[0].trim();
@@ -2437,7 +2542,6 @@
 
       document.getElementById('kpiVaultCount').textContent = vaultsCache.length;
 
-      // Update suggested next doc number
       const today = new Date();
       const prefix = `${today.getFullYear()}${String(today.getMonth() + 1).padStart(2, '0')}${String(today.getDate()).padStart(2, '0')}`;
       const todaysDocs = historyCache.filter(d => String(d.doc_number || '').startsWith(prefix));
@@ -2446,7 +2550,6 @@
       const nextEl = document.getElementById('studioNextDocNum');
       if (nextEl) nextEl.textContent = suggested;
 
-      // Render Recent Documents on Dashboard
       const recentDocsEl = document.getElementById('dashRecentDocsList');
       if (recentDocsEl) {
         if (!historyCache.length) {
@@ -2472,7 +2575,6 @@
         }
       }
 
-      // Render Quick Share Vaults on Dashboard
       const recentVaultsEl = document.getElementById('dashRecentVaultsGrid');
       if (recentVaultsEl) {
         if (!vaultsCache.length) {
@@ -2567,22 +2669,19 @@
       document.getElementById('builderTopActions').style.display = isBuilder ? 'flex' : 'none';
       document.getElementById('generalTopActions').style.display = isBuilder ? 'none' : 'flex';
 
+      const tb = document.getElementById('topbarMascotImg');
       if (isBuilder) {
         scalePreviewToFit();
-        const tb = document.getElementById('topbarMascotImg');
-        if (tb) tb.src = SAHANSA_MASCOTS.laptop;
+        if (tb) { tb.setAttribute('data-mascot', 'laptop'); tb.src = getMascotUrl('laptop'); }
       } else if (viewName === 'dashboard') {
         updateDashboardMetrics();
-        const tb = document.getElementById('topbarMascotImg');
-        if (tb) tb.src = SAHANSA_MASCOTS.coffee;
+        if (tb) { tb.setAttribute('data-mascot', 'coffee'); tb.src = getMascotUrl('coffee'); }
       } else if (viewName === 'history') {
         loadDocumentsHistory();
-        const tb = document.getElementById('topbarMascotImg');
-        if (tb) tb.src = SAHANSA_MASCOTS.carrom;
+        if (tb) { tb.setAttribute('data-mascot', 'carrom'); tb.src = getMascotUrl('carrom'); }
       } else if (viewName === 'clientbank') {
         loadClientVaults();
-        const tb = document.getElementById('topbarMascotImg');
-        if (tb) tb.src = SAHANSA_MASCOTS.bike;
+        if (tb) { tb.setAttribute('data-mascot', 'bike'); tb.src = getMascotUrl('bike'); }
       }
     }
 
@@ -3013,8 +3112,8 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="panel-card" style="grid-column:1/-1; text-align:center; padding:40px;">
-            <img src="IMG_8018.JPG" alt="No Records" class="mascot-sticker mascot-float" style="width:104px; height:104px; margin:0 auto 10px; display:block;" />
+          <div class="panel-card" style="grid-column:1/-1; text-align:center; padding:44px;">
+            <img src="${getMascotUrl('carrom')}" alt="No Records" class="mascot-sticker mascot-float" style="width:155px; height:155px; margin:0 auto 12px; display:block;" />
             <p style="color:var(--text-secondary);">No matching quotations or invoices found.</p>
           </div>
         `;
@@ -3240,8 +3339,8 @@
 
       if (!vaults || vaults.length === 0) {
         container.innerHTML = `
-          <div class="panel-card" style="text-align:center; padding:40px;">
-            <img src="IMG_8014.JPG" alt="Empty Vaults" class="mascot-sticker mascot-float" style="width:108px; height:108px; margin:0 auto 10px; display:block;" />
+          <div class="panel-card" style="text-align:center; padding:44px;">
+            <img src="${getMascotUrl('bike')}" alt="Empty Vaults" class="mascot-sticker mascot-float sticker-dark-bg" style="width:160px; height:160px; margin:0 auto 12px; display:block;" />
             <p style="color:var(--text-secondary);">No client vaults yet. Create your first client vault on the left to upload WAV/MP3 files or WeTransfer links.</p>
           </div>
         `;
@@ -3250,7 +3349,6 @@
 
       container.innerHTML = vaults.map(vault => {
         const assets = (vault.client_assets || []).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
-        const shareUrl = `${window.location.origin}${window.location.pathname}?portal=${encodeURIComponent(vault.slug)}`;
 
         const assetsHtml = assets.length === 0
           ? `<p style="font-size:13px; color:var(--text-secondary); margin-top:8px;">No audio recordings or WeTransfer links added yet.</p>`
@@ -3462,7 +3560,8 @@
 
       const portalImg = document.getElementById('portalMascotImg');
       if (portalImg) {
-        portalImg.src = SAHANSA_MASCOTS.bike;
+        portalImg.setAttribute('data-mascot', 'bike');
+        portalImg.src = getMascotUrl('bike');
         triggerPopAnimation(portalImg);
       }
 
@@ -3522,7 +3621,8 @@
       document.getElementById('portal-gate-card').style.display = 'block';
       const portalImg = document.getElementById('portalMascotImg');
       if (portalImg) {
-        portalImg.src = SAHANSA_MASCOTS.helmet;
+        portalImg.setAttribute('data-mascot', 'helmet');
+        portalImg.src = getMascotUrl('helmet');
         triggerPopAnimation(portalImg);
       }
     }

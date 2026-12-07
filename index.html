@@ -3,33 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Studio Sahansa | Workspace</title>
+  <title>Studio Sahansa | Bento Workspace & Client Bank</title>
   <!-- White Background SS Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff' stroke='%23e5e5ea' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='28' letter-spacing='-1' fill='%231d1d1f'%3ESS%3C/text%3E%3C/svg%3E" />
-  <!-- Free Google Font: Plus Jakarta Sans -->
+  <!-- Free Google Font: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Free Open-Source HTML to PDF Library -->
   <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js"></script>
   <!-- Official Supabase JS Client (Free Tier Compatible) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-app: #f5f5f7;
+      --bg-app: #f3f4f6;
       --bg-panel: #ffffff;
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --border-subtle: #e5e5ea;
-      --accent-dark: #1d1d1f;
-      --accent-blue: #0071e3;
-      --accent-sage-bg: #eef6f0;
-      --accent-sage-text: #1b5e36;
-      --accent-sage-border: #cde4d4;
-      --danger-red: #ff3b30;
+      --bg-subtle: #f8f9fb;
+      --text-primary: #111113;
+      --text-secondary: #686870;
+      --border-subtle: #e4e4e9;
+      --accent-dark: #111113;
+      --accent-blue: #0066cc;
+      --accent-sage-bg: #ecf7f0;
+      --accent-sage-text: #165b33;
+      --accent-sage-border: #c5e3d0;
+      --accent-amber-bg: #fff7e6;
+      --accent-amber-text: #945d00;
+      --danger-red: #e52521;
+      --radius-xl: 22px;
       --radius-lg: 16px;
-      --radius-md: 10px;
-      --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.04);
+      --radius-md: 11px;
+      --shadow-bento: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.07);
     }
 
     * {
@@ -51,7 +56,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Custom Notification Toast (Replaces browser alert/confirm) */
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Custom Notification Toast */
     .toast-container {
       position: fixed;
       bottom: 24px;
@@ -64,26 +73,21 @@
     }
 
     .toast {
-      background: #1d1d1f;
+      background: #111113;
       color: #ffffff;
-      padding: 14px 18px;
-      border-radius: 12px;
+      padding: 13px 18px;
+      border-radius: 14px;
       font-size: 13.5px;
       font-weight: 500;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-      animation: slideUp 0.25s ease;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+      animation: slideUp 0.22s ease;
     }
 
-    .toast.error {
-      background: #d70015;
-    }
-
-    .toast.success {
-      background: #1b5e36;
-    }
+    .toast.error { background: #d70015; }
+    .toast.success { background: #165b33; }
 
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -91,8 +95,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(4px);
+      background: rgba(17, 17, 19, 0.45);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -100,35 +104,20 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 24px;
       max-width: 420px;
       width: 100%;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
     }
 
-    .modal-box h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .modal-box p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
+    .modal-box h3 { font-size: 18px; margin-bottom: 8px; }
+    .modal-box p { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
 
     /* Buttons */
     button {
@@ -138,24 +127,18 @@
       border-radius: var(--radius-md);
       font-size: 13.5px;
       font-weight: 600;
-      transition: all 0.18s ease;
+      transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
       touch-action: manipulation;
     }
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-secondary {
-      background: #f2f2f7;
+      background: #ededf2;
       color: var(--text-primary);
       padding: 9px 14px;
     }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: #e5e5ea;
-    }
+    .btn-secondary:hover:not(:disabled) { background: #e1e1e8; }
 
     .btn-primary {
       background: var(--accent-dark);
@@ -163,88 +146,113 @@
       padding: 9px 16px;
       white-space: nowrap;
     }
-
-    .btn-primary:hover:not(:disabled) {
-      opacity: 0.88;
-    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
 
     .btn-success {
-      background: #1b5e36;
+      background: #165b33;
       color: #ffffff;
       padding: 9px 16px;
       white-space: nowrap;
     }
-
-    .btn-success:hover:not(:disabled) {
-      opacity: 0.9;
-    }
+    .btn-success:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
 
     .btn-danger {
       background: #ffeceb;
       color: #d70015;
       padding: 8px 12px;
     }
+    .btn-danger:hover { background: #ffd8d6; }
 
-    .btn-danger:hover {
-      background: #ffd8d6;
-    }
-
-    /* Auth / Setup Screen */
+    /* =========================================================
+       BENTO AUTHENTICATION SCREEN
+       ========================================================= */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
+      background: radial-gradient(circle at top right, #ffffff 0%, #f1f2f6 65%);
+    }
+
+    .auth-bento-shell {
+      max-width: 880px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .auth-brand-bento {
+      background: #111113;
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+    }
+
+    .ss-badge-light {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #111113;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-mini-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .auth-mini-tile {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px;
     }
 
     .auth-card {
       background: #ffffff;
       border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-      max-width: 440px;
-      width: 100%;
-      box-shadow: var(--shadow-card);
-    }
-
-    .auth-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .auth-header h1 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-header p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-top: 4px;
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-bento);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .config-banner {
-      background: #fff8eb;
+      background: var(--accent-amber-bg);
       border: 1px solid #f5d693;
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
       font-size: 12.5px;
-      color: #7a5200;
+      color: var(--accent-amber-text);
     }
 
-    .config-banner summary {
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .config-banner summary { font-weight: 700; cursor: pointer; }
 
-    /* Top App Bar */
+    /* =========================================================
+       TOP STUDIO COMMAND BAR
+       ========================================================= */
     .topbar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
       padding: 12px 24px;
       display: flex;
@@ -260,25 +268,41 @@
     .brand-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ss-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid #111113;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: -0.04em;
+      color: #111113;
     }
 
     .brand-title h1 {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .nav-pills {
       display: flex;
-      background: #f2f2f7;
+      background: #ededf2;
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 13px;
       gap: 4px;
     }
 
     .nav-pills button {
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 9px;
       background: transparent;
       color: var(--text-secondary);
@@ -296,6 +320,132 @@
       gap: 8px;
       align-items: center;
       flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       BENTO DASHBOARD OVERVIEW (VIEW 0)
+       ========================================================= */
+    .bento-container {
+      max-width: 1280px;
+      margin: 26px auto;
+      padding: 0 24px 64px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-tile {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-bento);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bento-tile:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .bento-hero-tile {
+      grid-column: span 8;
+      background: linear-gradient(135deg, #111113 0%, #232329 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-clock-tile {
+      grid-column: span 4;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bento-kpi {
+      grid-column: span 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .bento-presets-tile {
+      grid-column: span 5;
+    }
+
+    .bento-recent-docs-tile {
+      grid-column: span 7;
+    }
+
+    .bento-vaults-tile {
+      grid-column: span 12;
+    }
+
+    .preset-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .preset-item:hover {
+      border-color: #111113;
+      background: #ffffff;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .status-dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+      display: inline-block;
     }
 
     /* Form Controls */
@@ -329,7 +479,7 @@
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
+      border-radius: 9px;
       font-family: inherit;
       font-size: 14px;
       color: var(--text-primary);
@@ -345,19 +495,11 @@
       background: #ffffff;
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 80px;
-    }
+    textarea { resize: vertical; min-height: 80px; }
 
     /* Views Container */
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
     /* Mobile View Switcher Bar (Builder only) */
     .mobile-view-bar {
@@ -373,7 +515,7 @@
     .mobile-view-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #f2f2f7;
+      background: #ededf2;
       padding: 4px;
       border-radius: 12px;
       width: 100%;
@@ -406,9 +548,9 @@
 
     .editor-panel {
       background: var(--bg-panel);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 22px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-bento);
       border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
@@ -418,7 +560,7 @@
     .segmented-control {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #f2f2f7;
+      background: #ededf2;
       padding: 4px;
       border-radius: 12px;
     }
@@ -445,24 +587,20 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    .section-group:first-of-type {
-      border-top: none;
-      padding-top: 0;
-    }
+    .section-group:first-of-type { border-top: none; padding-top: 0; }
 
     .section-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-secondary);
     }
 
-    /* Line Item Editor Rows */
     .item-card {
       background: #fafafa;
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -487,13 +625,10 @@
       justify-content: center;
       border-radius: 6px;
     }
-
-    .btn-remove:hover {
-      background: #ffeceb;
-    }
+    .btn-remove:hover { background: #ffeceb; }
 
     .btn-add-line {
-      background: #f2f2f7;
+      background: #ededf2;
       color: var(--text-primary);
       padding: 10px 12px;
       font-size: 13px;
@@ -526,19 +661,9 @@
       background: #fafafa;
       display: block;
     }
+    .file-upload-box:hover { border-color: var(--accent-dark); color: var(--text-primary); }
 
-    .file-upload-box:hover {
-      border-color: var(--accent-dark);
-      color: var(--text-primary);
-    }
-
-    .thumb-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
+    .thumb-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .thumb-item {
       position: relative;
       width: 68px;
@@ -547,13 +672,7 @@
       overflow: hidden;
       border: 1px solid var(--border-subtle);
     }
-
-    .thumb-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
     .thumb-item button {
       position: absolute;
       top: 3px;
@@ -577,10 +696,7 @@
       overflow: hidden;
     }
 
-    .preview-scaler {
-      transform-origin: top center;
-      width: 210mm;
-    }
+    .preview-scaler { transform-origin: top center; width: 210mm; }
 
     #document-sheet {
       width: 210mm;
@@ -603,73 +719,18 @@
       margin-bottom: 22px;
     }
 
-    .studio-name {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #1d1d1f;
-    }
+    .studio-name { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; color: #1d1d1f; }
+    .studio-tagline { font-size: 12px; color: #6e6e73; margin-top: 2px; }
+    .doc-type-label { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f; text-transform: uppercase; }
 
-    .studio-tagline {
-      font-size: 12px;
-      color: #6e6e73;
-      margin-top: 2px;
-    }
+    .doc-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .meta-box-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #86868b; margin-bottom: 4px; }
+    .meta-client-name { font-size: 16px; font-weight: 700; color: #1d1d1f; }
+    .meta-project { font-size: 13px; color: #424245; margin-top: 2px; }
+    .meta-details-right { text-align: right; font-size: 13px; color: #1d1d1f; line-height: 1.7; }
+    .meta-details-right span { color: #6e6e73; margin-right: 6px; }
 
-    .doc-type-label {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #1d1d1f;
-      text-transform: uppercase;
-    }
-
-    .doc-meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
-    .meta-box-title {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #86868b;
-      margin-bottom: 4px;
-    }
-
-    .meta-client-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: #1d1d1f;
-    }
-
-    .meta-project {
-      font-size: 13px;
-      color: #424245;
-      margin-top: 2px;
-    }
-
-    .meta-details-right {
-      text-align: right;
-      font-size: 13px;
-      color: #1d1d1f;
-      line-height: 1.7;
-    }
-
-    .meta-details-right span {
-      color: #6e6e73;
-      margin-right: 6px;
-    }
-
-    .pricing-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 22px;
-    }
-
+    .pricing-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
     .pricing-table th {
       text-align: left;
       font-size: 11px;
@@ -680,18 +741,8 @@
       padding: 10px 12px;
       border-bottom: 1.5px solid #1d1d1f;
     }
-
-    .pricing-table th:last-child,
-    .pricing-table td:last-child {
-      text-align: right;
-    }
-
-    .pricing-table td {
-      padding: 13px 12px;
-      font-size: 13.5px;
-      border-bottom: 1px solid #f2f2f7;
-      color: #1d1d1f;
-    }
+    .pricing-table th:last-child, .pricing-table td:last-child { text-align: right; }
+    .pricing-table td { padding: 13px 12px; font-size: 13.5px; border-bottom: 1px solid #f2f2f7; color: #1d1d1f; }
 
     .discount-row td {
       background-color: #eef6f0;
@@ -719,39 +770,11 @@
       background: #fafafa;
     }
 
-    .doc-section {
-      margin-bottom: 20px;
-    }
-
-    .doc-section-heading {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #86868b;
-      margin-bottom: 8px;
-    }
-
-    .terms-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12.5px;
-      color: #3a3a3c;
-    }
-
-    .terms-list li {
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .terms-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: #86868b;
-    }
+    .doc-section { margin-bottom: 20px; }
+    .doc-section-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #86868b; margin-bottom: 8px; }
+    .terms-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #3a3a3c; }
+    .terms-list li { padding-left: 14px; position: relative; }
+    .terms-list li::before { content: "•"; position: absolute; left: 0; color: #86868b; }
 
     .script-box {
       background: #fafafa;
@@ -764,54 +787,13 @@
       line-height: 1.6;
     }
 
-    .script-images-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
+    .script-images-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .script-images-grid img { width: 100%; max-height: 360px; object-fit: contain; border: 1px solid #e5e5ea; border-radius: 8px; background: #fafafa; }
 
-    .script-images-grid img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      border: 1px solid #e5e5ea;
-      border-radius: 8px;
-      background: #fafafa;
-    }
-
-    .bank-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 8px;
-      background: #fafafa;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .bank-table th {
-      text-align: left;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #6e6e73;
-      padding: 9px 12px;
-      border-bottom: 1px solid #e5e5ea;
-    }
-
-    .bank-table td {
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #1d1d1f;
-    }
-
-    .whatsapp-note {
-      font-size: 12px;
-      color: #424245;
-      margin-top: 6px;
-    }
+    .bank-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; background: #fafafa; border-radius: 8px; overflow: hidden; }
+    .bank-table th { text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6e6e73; padding: 9px 12px; border-bottom: 1px solid #e5e5ea; }
+    .bank-table td { padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: #1d1d1f; }
+    .whatsapp-note { font-size: 12px; color: #424245; margin-top: 6px; }
 
     .doc-footer {
       margin-top: 24px;
@@ -826,7 +808,7 @@
 
     /* History & Client Bank Containers */
     .container-wide {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 28px auto;
       padding: 0 24px 60px;
     }
@@ -840,18 +822,8 @@
       margin-bottom: 22px;
     }
 
-    .page-header-bar h2 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
+    .page-header-bar h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
 
     .cards-grid {
       display: grid;
@@ -862,9 +834,9 @@
     .record-card {
       background: #ffffff;
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-bento);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -881,15 +853,8 @@
       border-radius: 999px;
     }
 
-    .badge-quotation {
-      background: #eef4ff;
-      color: #0055cc;
-    }
-
-    .badge-invoice {
-      background: var(--accent-sage-bg);
-      color: var(--accent-sage-text);
-    }
+    .badge-quotation { background: #eef4ff; color: #0055cc; }
+    .badge-invoice { background: var(--accent-sage-bg); color: var(--accent-sage-text); }
 
     .card-actions {
       display: flex;
@@ -910,150 +875,94 @@
     .panel-card {
       background: #ffffff;
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-bento);
     }
 
     .passcode-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #f2f2f7;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-family: monospace;
-      font-size: 14px;
+      background: #ededf2;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #1d1d1f;
+      color: #111113;
     }
 
-    .asset-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
+    .asset-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     .asset-item {
       background: #fafafa;
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
-    .asset-item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    audio {
-      width: 100%;
-      height: 36px;
-    }
+    .asset-item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    audio { width: 100%; height: 36px; }
 
     /* Public Client Portal (Sub-webpage via ?portal=SLUG) */
     .client-portal-page {
       min-height: 100vh;
-      background: #f5f5f7;
-      padding: 32px 16px 64px;
+      background: radial-gradient(circle at top, #ffffff 0%, #f1f2f6 70%);
+      padding: 36px 16px 64px;
     }
 
-    .portal-container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
+    .portal-container { max-width: 720px; margin: 0 auto; }
     .portal-card {
       background: #ffffff;
       border: 1px solid var(--border-subtle);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 32px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
     }
 
     /* Responsive Breakpoints */
     @media (max-width: 1120px) {
-      .topbar {
-        padding: 12px 16px;
-      }
-      .btn-desktop-only {
-        display: none;
-      }
-      .mobile-view-bar {
-        display: block;
-      }
+      .topbar { padding: 12px 16px; }
+      .btn-desktop-only { display: none; }
+      .mobile-view-bar { display: block; }
       .workspace {
         grid-template-columns: 1fr;
         margin: 14px auto;
         padding: 0 12px 48px;
         gap: 16px;
       }
-      body.mobile-tab-edit .preview-wrapper {
-        display: none;
+      body.mobile-tab-edit .preview-wrapper { display: none; }
+      body.mobile-tab-preview .editor-panel { display: none; }
+      .bank-layout { grid-template-columns: 1fr; }
+      .bento-hero-tile, .bento-clock-tile, .bento-presets-tile, .bento-recent-docs-tile {
+        grid-column: span 12;
       }
-      body.mobile-tab-preview .editor-panel {
-        display: none;
-      }
-      .bank-layout {
-        grid-template-columns: 1fr;
-      }
-      input[type="text"],
-      input[type="email"],
-      input[type="password"],
-      input[type="url"],
-      input[type="number"],
-      input[type="date"],
-      select,
-      textarea {
+      .bento-kpi { grid-column: span 6; }
+      input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="number"], input[type="date"], select, textarea {
         font-size: 16px;
       }
-      .item-card-top {
-        grid-template-columns: 1fr 36px;
-      }
-      .item-card-top input[type="number"] {
-        grid-column: 1 / -1;
-      }
+      .item-card-top { grid-template-columns: 1fr 36px; }
+      .item-card-top input[type="number"] { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 760px) {
+      .auth-bento-shell { grid-template-columns: 1fr; }
+      .bento-kpi { grid-column: span 12; }
     }
 
     @media (max-width: 540px) {
-      .field-row {
-        grid-template-columns: 1fr;
-      }
+      .field-row { grid-template-columns: 1fr; }
     }
 
     @media print {
-      body {
-        background: #ffffff;
-      }
-      .topbar,
-      .mobile-view-bar,
-      .editor-panel {
-        display: none !important;
-      }
-      .workspace {
-        display: block;
-        margin: 0;
-        padding: 0;
-      }
-      .preview-wrapper {
-        display: block !important;
-        height: auto !important;
-      }
-      .preview-scaler {
-        transform: none !important;
-        width: 100% !important;
-      }
-      #document-sheet {
-        box-shadow: none;
-        width: 100%;
-        padding: 10mm;
-      }
+      body { background: #ffffff; }
+      .topbar, .mobile-view-bar, .editor-panel { display: none !important; }
+      .workspace { display: block; margin: 0; padding: 0; }
+      .preview-wrapper { display: block !important; height: auto !important; }
+      .preview-scaler { transform: none !important; width: 100% !important; }
+      #document-sheet { box-shadow: none; width: 100%; padding: 10mm; }
     }
   </style>
 </head>
@@ -1080,8 +989,9 @@
   <div id="public-portal-root" class="client-portal-page" style="display:none;">
     <div class="portal-container">
       <div style="text-align:center; margin-bottom:24px;">
+        <div class="ss-monogram" style="margin:0 auto 10px; width:42px; height:42px; font-size:16px;">SS</div>
         <div class="studio-name">Studio Sahansa</div>
-        <div class="studio-tagline">sahansa.uk • Client Delivery Vault</div>
+        <div class="studio-tagline">Client Delivery Vault</div>
       </div>
 
       <!-- Passcode Gate -->
@@ -1120,78 +1030,254 @@
   </div>
 
   <!-- =========================================================
-       2. ADMIN AUTHENTICATION & SUPABASE SETUP SCREEN
+       2. BENTO ADMIN AUTHENTICATION SCREEN
        ========================================================= -->
   <div id="admin-auth-root" class="auth-wrapper" style="display:none;">
-    <div class="auth-card">
-      <div class="auth-header">
-        <h1>Studio Sahansa</h1>
-        <p>Sign in to manage Quotations, Invoices & Client Bank</p>
+    <div class="auth-bento-shell">
+      <!-- Left Bento Brand & Quick Vault Lookup Card -->
+      <div class="auth-brand-bento">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+            <span class="ss-badge-light">SS</span>
+            <span style="font-size:12px; color:#a1a1aa; font-weight:600;">Studio Command OS</span>
+          </div>
+          <h2 style="font-size:28px; font-weight:800; letter-spacing:-0.03em; line-height:1.15; margin-bottom:12px;">
+            Studio Sahansa
+          </h2>
+          <p style="font-size:14px; color:#a1a1aa; line-height:1.6;">
+            Centralized bento workspace for voiceover quotations, A4 PDF invoicing, cloud history, and passcode-protected client delivery vaults.
+          </p>
+        </div>
+
+        <div class="auth-mini-tiles">
+          <div class="auth-mini-tile">
+            <div style="font-size:11px; color:#a1a1aa; text-transform:uppercase; letter-spacing:0.06em;">Billing</div>
+            <div style="font-size:15px; font-weight:700; margin-top:4px;">Quotes & Invoices</div>
+          </div>
+          <div class="auth-mini-tile">
+            <div style="font-size:11px; color:#a1a1aa; text-transform:uppercase; letter-spacing:0.06em;">Delivery</div>
+            <div style="font-size:15px; font-weight:700; margin-top:4px;">Client Vaults</div>
+          </div>
+        </div>
+
+        <!-- Client Folder Quick Access on Login Screen -->
+        <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px;">
+          <div style="font-size:11.5px; font-weight:700; color:#d4d4d8; margin-bottom:8px;">Are you a client with a Folder ID?</div>
+          <form onsubmit="openClientFolderFromLogin(event)" style="display:flex; gap:8px;">
+            <input type="text" id="loginClientSlugInput" placeholder="Enter folder slug..." style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.16); color:#fff; padding:8px 10px; font-size:13px;" required />
+            <button type="submit" class="btn-secondary" style="white-space:nowrap; padding:8px 12px;">Open Vault &rarr;</button>
+          </form>
+        </div>
       </div>
 
-      <!-- Beginner-Friendly Supabase Connection Helper (Hidden once configured) -->
-      <details class="config-banner" id="supabaseConfigDetails" style="display:none;">
-        <summary>⚙️ Connect Your Free Supabase Database (Required Once)</summary>
-        <div style="margin-top:10px; display:flex; flex-direction:column; gap:10px;">
-          <p>Paste your <strong>Project URL</strong> and <strong>Anon Public Key</strong> from Supabase → Project Settings → API.</p>
-          <div class="field">
-            <label>Supabase Project URL</label>
-            <input type="url" id="cfgSupabaseUrl" placeholder="https://xyzcompany.supabase.co" />
-          </div>
-          <div class="field">
-            <label>Supabase Anon Public Key</label>
-            <input type="text" id="cfgSupabaseKey" placeholder="sb_publishable_..." />
-          </div>
-          <button type="button" class="btn-primary" onclick="saveSupabaseConfig()">Save Connection</button>
+      <!-- Right Bento Sign-In Card -->
+      <div class="auth-card">
+        <div style="margin-bottom:22px;">
+          <h1 style="font-size:22px; font-weight:800; letter-spacing:-0.02em;">Admin Sign In</h1>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin-top:4px;">Access your Studio Sahansa dashboard</p>
         </div>
-      </details>
 
-      <form onsubmit="handleAdminLogin(event)" style="display:flex; flex-direction:column; gap:14px;">
-        <div class="field">
-          <label>Admin Email</label>
-          <input type="email" id="loginEmail" placeholder="you@sahansa.uk" required />
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" required />
-        </div>
-        <button type="submit" class="btn-primary" id="loginSubmitBtn" style="padding:12px; margin-top:4px;">Sign In to Workspace</button>
-      </form>
+        <details class="config-banner" id="supabaseConfigDetails" style="display:none;">
+          <summary>⚙️ Connect Your Free Supabase Database (Required Once)</summary>
+          <div style="margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+            <p>Paste your <strong>Project URL</strong> and <strong>Publishable / Anon Key</strong> from Supabase → Project Settings → API.</p>
+            <div class="field">
+              <label>Supabase Project URL</label>
+              <input type="url" id="cfgSupabaseUrl" placeholder="https://xyzcompany.supabase.co" />
+            </div>
+            <div class="field">
+              <label>Supabase Anon Public Key</label>
+              <input type="text" id="cfgSupabaseKey" placeholder="sb_publishable_..." />
+            </div>
+            <button type="button" class="btn-primary" onclick="saveSupabaseConfig()">Save Connection</button>
+          </div>
+        </details>
+
+        <form onsubmit="handleAdminLogin(event)" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="field">
+            <label>Admin Email</label>
+            <input type="email" id="loginEmail" placeholder="you@sahansa.uk" required />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-primary" id="loginSubmitBtn" style="padding:12px; margin-top:6px;">Enter Bento Workspace &rarr;</button>
+        </form>
+      </div>
     </div>
   </div>
 
   <!-- =========================================================
-       3. AUTHENTICATED ADMIN WORKSPACE
+       3. AUTHENTICATED ADMIN WORKSPACE (BENTO DASHBOARD + TOOLS)
        ========================================================= -->
   <div id="admin-workspace-root" style="display:none;">
     <header class="topbar">
       <div class="brand-title">
+        <span class="ss-monogram">SS</span>
         <h1>Studio Sahansa</h1>
         <nav class="nav-pills">
-          <button type="button" id="nav-builder" class="active" onclick="switchWorkspaceView('builder')">Builder</button>
+          <button type="button" id="nav-dashboard" class="active" onclick="switchWorkspaceView('dashboard')">Bento Dashboard</button>
+          <button type="button" id="nav-builder" onclick="switchWorkspaceView('builder')">Builder</button>
           <button type="button" id="nav-history" onclick="switchWorkspaceView('history')">History (CRUD)</button>
           <button type="button" id="nav-clientbank" onclick="switchWorkspaceView('clientbank')">Client Bank</button>
         </nav>
       </div>
 
-      <div class="topbar-actions" id="builderTopActions">
+      <div class="topbar-actions" id="builderTopActions" style="display:none;">
         <button type="button" class="btn-secondary" onclick="startNewDocument()">+ New</button>
         <button type="button" class="btn-success" id="saveDocBtn" onclick="saveDocumentToCloud()">Save to Cloud</button>
         <button type="button" class="btn-secondary btn-desktop-only" onclick="window.print()">Print</button>
-        <button type="button" class="btn-primary" onclick="downloadPDF()">PDF</button>
-        <button type="button" class="btn-secondary" onclick="exportConfiguredHtml()" title="Download HTML file with your Supabase keys embedded for sahansa.uk">Export Site HTML</button>
+        <button type="button" class="btn-primary" onclick="downloadPDF()">Download PDF</button>
         <button type="button" class="btn-secondary" onclick="handleAdminLogout()" title="Sign Out">Logout</button>
       </div>
 
-      <div class="topbar-actions" id="generalTopActions" style="display:none;">
-        <button type="button" class="btn-primary" onclick="startNewDocument()">+ Create Quotation / Invoice</button>
-        <button type="button" class="btn-secondary" onclick="exportConfiguredHtml()" title="Download HTML file with your Supabase keys embedded for sahansa.uk">Export Site HTML</button>
+      <div class="topbar-actions" id="generalTopActions">
+        <button type="button" class="btn-primary" onclick="startNewDocument()">+ New Quote / Invoice</button>
+        <button type="button" class="btn-secondary" onclick="switchWorkspaceView('clientbank')">+ New Client Vault</button>
+        <button type="button" class="btn-secondary" onclick="exportConfiguredHtml()" title="Download HTML file with your Supabase keys embedded">Export HTML</button>
         <button type="button" class="btn-secondary" onclick="handleAdminLogout()">Logout</button>
       </div>
     </header>
 
+    <!-- VIEW 0: BENTO STUDIO DASHBOARD -->
+    <div id="view-dashboard" class="view-section active">
+      <div class="bento-container">
+        <div class="bento-grid">
+
+          <!-- Bento Tile 1: Studio Command Hero -->
+          <div class="bento-tile bento-hero-tile">
+            <div>
+              <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.1); padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; margin-bottom:14px;">
+                <span class="status-dot-live"></span>
+                <span>Cloud Synced • Supabase Connected</span>
+              </div>
+              <h2 style="font-size:28px; font-weight:800; letter-spacing:-0.03em; line-height:1.15; margin-bottom:8px;">
+                Welcome back, Sahansa.
+              </h2>
+              <p style="font-size:14px; color:#a1a1aa; max-width:540px;">
+                Create A4 quotations & invoices, convert approved quotes into invoices in one click, and deliver master WAV recordings to clients with unique passcodes.
+              </p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" style="background:#ffffff; color:#111113; padding:11px 18px;" onclick="startNewDocument()">+ Create Quotation</button>
+              <button type="button" class="btn-secondary" style="background:rgba(255,255,255,0.14); color:#ffffff; padding:11px 18px;" onclick="startNewInvoiceDirect()">+ Create Invoice</button>
+              <button type="button" class="btn-secondary" style="background:rgba(255,255,255,0.14); color:#ffffff; padding:11px 18px;" onclick="switchWorkspaceView('clientbank')">Open Client Bank &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Bento Tile 2: Live Studio Clock & Next Doc Number -->
+          <div class="bento-tile bento-clock-tile">
+            <div>
+              <div class="kpi-label">Colombo Studio Time</div>
+              <div id="bentoLiveClock" class="mono" style="font-size:28px; font-weight:700; margin-top:6px; letter-spacing:-0.02em;">--:--:--</div>
+              <div id="bentoLiveDate" style="font-size:13px; color:var(--text-secondary); margin-top:2px;">Loading date...</div>
+            </div>
+            <div style="background:var(--bg-subtle); border:1px solid var(--border-subtle); border-radius:14px; padding:12px 14px;">
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-secondary);">Next Suggested Doc #</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                <span id="bentoNextDocNum" class="mono" style="font-size:14px; font-weight:700;">2026120701</span>
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="copyNextDocNum()">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Tile 3: KPI - Total Quotations -->
+          <div class="bento-tile bento-kpi">
+            <div class="kpi-label">Saved Quotations</div>
+            <div class="kpi-value" id="kpiQuoteCount">0</div>
+            <div class="kpi-sub" id="kpiQuoteValue">LKR 0.00 pipeline</div>
+          </div>
+
+          <!-- Bento Tile 4: KPI - Total Invoices -->
+          <div class="bento-tile bento-kpi">
+            <div class="kpi-label">Saved Invoices</div>
+            <div class="kpi-value" id="kpiInvoiceCount">0</div>
+            <div class="kpi-sub" id="kpiInvoiceValue">LKR 0.00 billed</div>
+          </div>
+
+          <!-- Bento Tile 5: KPI - Paid Invoices -->
+          <div class="bento-tile bento-kpi">
+            <div class="kpi-label">Paid in Full</div>
+            <div class="kpi-value" style="color:#165b33;" id="kpiPaidCount">0</div>
+            <div class="kpi-sub" id="kpiPaidValue">LKR 0.00 collected</div>
+          </div>
+
+          <!-- Bento Tile 6: KPI - Active Client Vaults -->
+          <div class="bento-tile bento-kpi">
+            <div class="kpi-label">Client Vaults</div>
+            <div class="kpi-value" id="kpiVaultCount">0</div>
+            <div class="kpi-sub" id="kpiAssetCount">0 audio & link deliveries</div>
+          </div>
+
+          <!-- Bento Tile 7: 1-Click Voiceover Package Presets -->
+          <div class="bento-tile bento-presets-tile">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <div class="kpi-label">Quick Studio Presets</div>
+                <h3 style="font-size:17px; font-weight:700; margin-top:2px;">1-Click Rate Card Loader</h3>
+              </div>
+              <span style="font-size:12px; color:var(--text-secondary);">LKR</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="preset-item">
+                <div>
+                  <strong style="font-size:14px;">Mic Check (Under 30s)</strong>
+                  <div style="font-size:12px; color:var(--text-secondary);">Short spots, IVR & internal reads</div>
+                </div>
+                <button type="button" class="btn-primary" style="padding:7px 12px; font-size:12.5px;" onclick="loadPresetIntoBuilder('Voiceover Recording — Mic Check (Under 30s)', 10000)">LKR 10,000 &rarr;</button>
+              </div>
+              <div class="preset-item">
+                <div>
+                  <strong style="font-size:14px;">Vocal Pro (30 – 60s)</strong>
+                  <div style="font-size:12px; color:var(--text-secondary);">Corporate & digital campaigns</div>
+                </div>
+                <button type="button" class="btn-primary" style="padding:7px 12px; font-size:12.5px;" onclick="loadPresetIntoBuilder('Voiceover Production — Vocal Pro (30-60s)', 14900)">LKR 14,900 &rarr;</button>
+              </div>
+              <div class="preset-item">
+                <div>
+                  <strong style="font-size:14px;">Aura Broadcast (Up to 120s)</strong>
+                  <div style="font-size:12px; color:var(--text-secondary);">TV, radio & dual-language priority</div>
+                </div>
+                <button type="button" class="btn-primary" style="padding:7px 12px; font-size:12.5px;" onclick="loadPresetIntoBuilder('Broadcast Voiceover — Aura Package (Up to 120s)', 24000)">LKR 24,000 &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Tile 8: Recent Quotations & Invoices -->
+          <div class="bento-tile bento-recent-docs-tile">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <div class="kpi-label">Recent Activity</div>
+                <h3 style="font-size:17px; font-weight:700; margin-top:2px;">Latest Quotations & Invoices</h3>
+              </div>
+              <button type="button" class="btn-secondary" style="padding:7px 12px; font-size:12.5px;" onclick="switchWorkspaceView('history')">View All &rarr;</button>
+            </div>
+            <div id="bentoRecentDocsList" style="display:flex; flex-direction:column; gap:10px;">
+              <p style="font-size:13.5px; color:var(--text-secondary);">Loading recent documents...</p>
+            </div>
+          </div>
+
+          <!-- Bento Tile 9: Active Client Vaults Quick Share -->
+          <div class="bento-tile bento-vaults-tile">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div>
+                <div class="kpi-label">Client Delivery Vaults</div>
+                <h3 style="font-size:17px; font-weight:700; margin-top:2px;">Quick Copy Client Links & Passcodes</h3>
+              </div>
+              <button type="button" class="btn-primary" style="padding:8px 14px; font-size:12.5px;" onclick="switchWorkspaceView('clientbank')">Manage All Vaults &rarr;</button>
+            </div>
+            <div id="bentoRecentVaultsGrid" class="cards-grid">
+              <p style="font-size:13.5px; color:var(--text-secondary);">Loading client vaults...</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
     <!-- VIEW A: QUOTATION & INVOICE BUILDER -->
-    <div id="view-builder" class="view-section active">
+    <div id="view-builder" class="view-section">
       <div class="mobile-view-bar">
         <div class="mobile-view-tabs">
           <button type="button" id="tab-edit" class="active" onclick="switchMobileTab('edit')">Edit Details</button>
@@ -1454,7 +1540,6 @@
         </div>
 
         <div class="bank-layout">
-          <!-- Create / Edit Client Vault Form -->
           <div class="panel-card">
             <h3 id="vaultFormTitle" style="font-size:17px; margin-bottom:14px;">Create Client Vault</h3>
             <form onsubmit="saveClientVault(event)" style="display:flex; flex-direction:column; gap:12px;">
@@ -1485,7 +1570,6 @@
             </form>
           </div>
 
-          <!-- List of Client Vaults -->
           <div style="display:flex; flex-direction:column; gap:16px;" id="clientVaultsList"></div>
         </div>
       </div>
@@ -1494,29 +1578,30 @@
 
   <script>
     // =========================================================================
-    // 1. SUPABASE CONFIGURATION (Configured for sahansa.uk)
+    // 1. SUPABASE CONFIGURATION & STATE
     // =========================================================================
     const DEFAULT_SUPABASE_URL = 'https://hgfclwbugzjnlofaeajn.supabase.co';
     const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_VCTcatyjKmo4rC_08KqSJQ_YGg48dPK';
 
     let supabaseClient = null;
     let currentUser = null;
-    let editingDocId = null;
+
     let docType = 'Quotation';
+    let editingDocId = null;
     let lineItems = [{ description: 'Professional Voiceover Recording and Mastering', amount: 12000 }];
     let uploadedImages = [];
     let historyCache = [];
     let vaultsCache = [];
 
     // =========================================================================
-    // 2. INITIALIZATION & ROUTING (Client Portal vs Admin Workspace)
+    // 2. INITIALIZATION & ROUTING
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
+      startBentoClock();
       try {
         const params = new URLSearchParams(window.location.search);
         const portalSlug = params.get('portal');
 
-        // Always show the appropriate view immediately so the screen is never blank
         if (portalSlug) {
           document.getElementById('public-portal-root').style.display = 'block';
           document.getElementById('admin-auth-root').style.display = 'none';
@@ -1549,6 +1634,20 @@
         showToast('Connection warning: ' + (err.message || 'Check network'), 'error');
       }
     });
+
+    function openClientFolderFromLogin(event) {
+      event.preventDefault();
+      const raw = document.getElementById('loginClientSlugInput').value.trim();
+      if (!raw) return;
+      let slug = raw;
+      try {
+        if (raw.includes('portal=')) {
+          const parsed = new URL(raw);
+          slug = parsed.searchParams.get('portal') || raw;
+        }
+      } catch (_) {}
+      window.location.href = `?portal=${encodeURIComponent(slug)}`;
+    }
 
     function getSupabaseCredentials() {
       const savedUrl = localStorage.getItem('sahansa_supabase_url');
@@ -1616,13 +1715,136 @@
     }
 
     // =========================================================================
-    // 3. PUBLIC CLIENT PORTAL LOGIC (?portal=slug)
+    // 3. BENTO DASHBOARD METRICS, LIVE CLOCK & PRESETS
+    // =========================================================================
+    function startBentoClock() {
+      const update = () => {
+        const now = new Date();
+        const clockEl = document.getElementById('bentoLiveClock');
+        const dateEl = document.getElementById('bentoLiveDate');
+        if (clockEl) {
+          clockEl.textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        if (dateEl) {
+          dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+        }
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    function copyNextDocNum() {
+      const val = document.getElementById('bentoNextDocNum').textContent;
+      const temp = document.createElement('textarea');
+      temp.value = val;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`Copied ${val} to clipboard!`, 'success');
+    }
+
+    function startNewInvoiceDirect() {
+      initBuilderDefaults();
+      setDocType('Invoice');
+      const num = document.getElementById('docNumber').value;
+      document.getElementById('docNumber').value = 'INV-' + num;
+      renderDocument();
+      switchWorkspaceView('builder');
+      showToast('Started a fresh Invoice.');
+    }
+
+    function loadPresetIntoBuilder(description, amount) {
+      initBuilderDefaults();
+      lineItems = [{ description, amount }];
+      renderLineItemsEditor();
+      renderDocument();
+      switchWorkspaceView('builder');
+      showToast(`Loaded "${description}" into Builder!`, 'success');
+    }
+
+    function refreshBentoDashboard() {
+      const quotes = historyCache.filter(d => d.doc_type === 'Quotation');
+      const invoices = historyCache.filter(d => d.doc_type === 'Invoice');
+      const paidInvoices = invoices.filter(d => d.invoice_stage === 'paid');
+
+      const sumByCurrency = (arr) => {
+        const lkr = arr.filter(i => (i.currency || 'LKR') === 'LKR').reduce((s, i) => s + Number(i.total_amount || 0), 0);
+        const usd = arr.filter(i => i.currency === 'USD').reduce((s, i) => s + Number(i.total_amount || 0), 0);
+        if (usd > 0 && lkr > 0) return `LKR ${formatMoney(lkr)} + USD ${formatMoney(usd)}`;
+        if (usd > 0) return `USD ${formatMoney(usd)}`;
+        return `LKR ${formatMoney(lkr)}`;
+      };
+
+      document.getElementById('kpiQuoteCount').textContent = quotes.length;
+      document.getElementById('kpiQuoteValue').textContent = `${sumByCurrency(quotes)} pipeline`;
+
+      document.getElementById('kpiInvoiceCount').textContent = invoices.length;
+      document.getElementById('kpiInvoiceValue').textContent = `${sumByCurrency(invoices)} billed`;
+
+      document.getElementById('kpiPaidCount').textContent = paidInvoices.length;
+      document.getElementById('kpiPaidValue').textContent = `${sumByCurrency(paidInvoices)} collected`;
+
+      const totalAssets = vaultsCache.reduce((sum, v) => sum + ((v.client_assets || []).length), 0);
+      document.getElementById('kpiVaultCount').textContent = vaultsCache.length;
+      document.getElementById('kpiAssetCount').textContent = `${totalAssets} audio & link deliveries`;
+
+      // Suggest next document number based on today's count
+      const today = new Date();
+      const prefix = `${today.getFullYear()}${String(today.getMonth() + 1).padStart(2, '0')}${String(today.getDate()).padStart(2, '0')}`;
+      const todaysDocs = historyCache.filter(d => (d.doc_number || '').includes(prefix));
+      const nextSeq = String(todaysDocs.length + 1).padStart(2, '0');
+      document.getElementById('bentoNextDocNum').textContent = `${prefix}${nextSeq}`;
+
+      // Recent Documents List
+      const recentDocsEl = document.getElementById('bentoRecentDocsList');
+      if (historyCache.length === 0) {
+        recentDocsEl.innerHTML = `<p style="font-size:13.5px; color:var(--text-secondary);">No saved quotations or invoices yet. Click "+ Create Quotation" above to get started.</p>`;
+      } else {
+        recentDocsEl.innerHTML = historyCache.slice(0, 4).map(item => `
+          <div class="mini-row">
+            <div>
+              <span class="badge-type ${item.doc_type === 'Invoice' ? 'badge-invoice' : 'badge-quotation'}" style="margin-right:6px;">${escapeHtml(item.doc_type)}</span>
+              <strong>${escapeHtml(item.client_name)}</strong>
+              <span style="color:var(--text-secondary); font-size:12px; margin-left:6px;">#${escapeHtml(item.doc_number)}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <strong>${escapeHtml(item.currency || 'LKR')} ${formatMoney(item.total_amount)}</strong>
+              <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="editDocumentById('${item.id}')">Open</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Recent Client Vaults Grid
+      const recentVaultsEl = document.getElementById('bentoRecentVaultsGrid');
+      if (vaultsCache.length === 0) {
+        recentVaultsEl.innerHTML = `<p style="font-size:13.5px; color:var(--text-secondary);">No client vaults created yet. Create one in Client Bank to share recordings with a unique passcode.</p>`;
+      } else {
+        recentVaultsEl.innerHTML = vaultsCache.slice(0, 3).map(vault => `
+          <div style="background:var(--bg-subtle); border:1px solid var(--border-subtle); border-radius:15px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="font-size:15px;">${escapeHtml(vault.client_name)}</strong>
+                <span class="passcode-pill" style="font-size:12px;">${escapeHtml(vault.passcode)}</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">${escapeHtml(vault.project_name || 'Client Delivery Folder')} • ${(vault.client_assets || []).length} file(s)</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-success" style="flex:1; padding:7px 10px; font-size:12px;" onclick="copyClientShareMessage('${vault.id}')">Copy Link & Passcode</button>
+              <a href="${getPortalShareUrl(vault.slug)}" target="_blank" class="btn-secondary" style="text-decoration:none; padding:7px 10px; font-size:12px;">Open</a>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // 4. PUBLIC CLIENT PORTAL LOGIC (?portal=slug)
     // =========================================================================
     async function unlockClientPortal(event) {
       event.preventDefault();
-      if (!supabaseClient) {
-        initSupabase();
-      }
+      if (!supabaseClient) initSupabase();
       if (!supabaseClient) {
         showToast('Unable to connect to server. Please refresh and try again.', 'error');
         return;
@@ -1687,7 +1909,7 @@
             <div class="asset-item-header">
               <strong style="font-size:14.5px;">${escapeHtml(asset.title)}</strong>
               <a href="${escapeHtml(asset.url)}" target="_blank" rel="noopener noreferrer" download
-                 style="background:#1d1d1f; color:#fff; padding:7px 13px; border-radius:8px; font-size:12.5px; font-weight:600; text-decoration:none;">
+                 style="background:#111113; color:#fff; padding:7px 13px; border-radius:9px; font-size:12.5px; font-weight:600; text-decoration:none;">
                 ${isAudio ? 'Download Audio' : 'Open Link'}
               </a>
             </div>
@@ -1703,7 +1925,7 @@
     }
 
     // =========================================================================
-    // 4. ADMIN LOGIN & LOGOUT
+    // 5. ADMIN LOGIN & LOGOUT
     // =========================================================================
     async function handleAdminLogin(event) {
       event.preventDefault();
@@ -1722,7 +1944,7 @@
       const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
 
       btn.disabled = false;
-      btn.textContent = 'Sign In to Workspace';
+      btn.textContent = 'Enter Bento Workspace →';
 
       if (error) {
         showToast(error.message, 'error');
@@ -1753,13 +1975,14 @@
       document.getElementById('builderTopActions').style.display = viewName === 'builder' ? 'flex' : 'none';
       document.getElementById('generalTopActions').style.display = viewName === 'builder' ? 'none' : 'flex';
 
+      if (viewName === 'dashboard') refreshBentoDashboard();
       if (viewName === 'builder') scalePreviewToFit();
       if (viewName === 'history') loadDocumentsHistory();
       if (viewName === 'clientbank') loadClientVaults();
     }
 
     // =========================================================================
-    // 5. QUOTATION & INVOICE BUILDER + CLOUD CRUD
+    // 6. QUOTATION & INVOICE BUILDER + CLOUD CRUD
     // =========================================================================
     function initBuilderDefaults() {
       editingDocId = null;
@@ -1772,8 +1995,9 @@
       const mm = String(today.getMonth() + 1).padStart(2, '0');
       const dd = String(today.getDate()).padStart(2, '0');
 
+      const nextDoc = document.getElementById('bentoNextDocNum')?.textContent || `${yyyy}${mm}${dd}01`;
       document.getElementById('docDate').value = `${yyyy}-${mm}-${dd}`;
-      document.getElementById('docNumber').value = `${yyyy}${mm}${dd}01`;
+      document.getElementById('docNumber').value = nextDoc;
       document.getElementById('clientName').value = '';
       document.getElementById('projectTitle').value = '';
       document.getElementById('currency').value = 'LKR';
@@ -1951,6 +2175,7 @@
       }
       historyCache = data || [];
       renderHistoryCards();
+      refreshBentoDashboard();
     }
 
     function renderHistoryCards() {
@@ -1980,11 +2205,11 @@
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <span class="badge-type ${badgeClass}">${escapeHtml(item.doc_type)}</span>
-                <span style="font-size:12px; color:var(--text-secondary);">#${escapeHtml(item.doc_number)}</span>
+                <span class="mono" style="font-size:12px; color:var(--text-secondary);">#${escapeHtml(item.doc_number)}</span>
               </div>
               <h3 style="font-size:17px; font-weight:700;">${escapeHtml(item.client_name)}</h3>
               <p style="font-size:13px; color:var(--text-secondary); min-height:20px;">${escapeHtml(item.project_title || 'Voiceover Production')}</p>
-              <div style="margin-top:12px; font-size:18px; font-weight:700;">
+              <div style="margin-top:12px; font-size:19px; font-weight:800;">
                 ${escapeHtml(item.currency || 'LKR')} ${formatMoney(item.total_amount)}
               </div>
               <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
@@ -2035,7 +2260,7 @@
     }
 
     // =========================================================================
-    // 6. CLIENT BANK (VAULTS, RECORDING UPLOADS & WETRANSFER LINKS)
+    // 7. CLIENT BANK (VAULTS, RECORDING UPLOADS & WETRANSFER LINKS)
     // =========================================================================
     function generateRandomPasscode() {
       const code = 'SAH-' + Math.floor(1000 + Math.random() * 9000);
@@ -2135,6 +2360,7 @@
       }
       vaultsCache = data || [];
       renderClientVaults();
+      refreshBentoDashboard();
     }
 
     function getPortalShareUrl(slug) {
@@ -2204,8 +2430,7 @@
               </div>
             </div>
 
-            <!-- Add Recording or WeTransfer Link Controls -->
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; background:#f8f8fa; padding:12px; border-radius:12px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; background:#f8f9fb; padding:12px; border-radius:12px;">
               <div>
                 <label style="font-size:12px; font-weight:700; display:block; margin-bottom:6px;">Upload Audio Recording (WAV/MP3)</label>
                 <input type="file" accept="audio/*" id="audioInput-${vault.id}" style="font-size:12px; padding:6px;" onchange="uploadAudioToVault('${vault.id}', this)" />
@@ -2331,7 +2556,7 @@
     }
 
     // =========================================================================
-    // 7. DOCUMENT RENDERING, MOBILE SCALING & PDF EXPORT
+    // 8. DOCUMENT RENDERING, MOBILE SCALING & PDF EXPORT
     // =========================================================================
     function switchMobileTab(tab) {
       document.body.classList.remove('mobile-tab-edit', 'mobile-tab-preview');
@@ -2649,7 +2874,7 @@
     }
 
     // =========================================================================
-    // 8. EXPORT READY-TO-DEPLOY HTML FOR SAHANSA.UK
+    // 9. EXPORT READY-TO-DEPLOY HTML
     // =========================================================================
     function exportConfiguredHtml() {
       const { url, key } = getSupabaseCredentials();
@@ -2672,11 +2897,11 @@
       a.download = 'index.html';
       a.click();
       URL.revokeObjectURL(a.href);
-      showToast('Downloaded index.html with your Supabase keys embedded! Upload it to sahansa.uk.', 'success');
+      showToast('Downloaded index.html with your Supabase keys embedded!', 'success');
     }
 
     // =========================================================================
-    // 9. UI HELPERS (Toast, Custom Confirm Modal, HTML Escaping)
+    // 10. UI HELPERS
     // =========================================================================
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
